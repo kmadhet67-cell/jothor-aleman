@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<titleحشمت | خدمة إعدادي </title> 
+<style>
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --surface2: #1b1b1b;
+  --white: #ffffff;
+  --silver: #bdbdbd;
+  --muted: #888888;
+  --border: #333333;
+  --green: #16a34a;
+  --red: #dc2626;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -15%, #252525 0%, transparent 48%), #000;
+  color: var(--white);
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+header {
+  padding: 18px 6%;
+  border-bottom: 1px solid var(--border);
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.cross {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #777;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 27px;
+  background: linear-gradient(145deg,#292929,#080808);
+}
+.brand-name { font-size: 18px; font-weight: bold; }
+.brand-sub { color: var(--muted); font-size: 12px; }
+.secretary {
+  color: var(--silver);
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 7px 15px;
+  background: #111;
+}
+main {
+  width: min(900px, 92%);
+  margin: 45px auto 70px;
+}
+.screen { display: none; animation: appear .4s ease; }
+.screen.active { display: block; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero {
+  text-align: center;
+  padding: 42px 20px 34px;
+}
+.hero-cross {
+  width: 82px;
+  height: 82px;
+  border: 1px solid #666;
+  border-radius: 25px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  margin: 0 auto 24px;
+  color: white;
+  background: linear-gradient(145deg,#292929,#080808);
+  box-shadow: 0 12px 35px #0008;
+}
+.eyebrow {
+  color: var(--silver);
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: clamp(30px,6vw,48px);
+  margin: 0;
+  line-height: 1.4;
+}
+.hero p {
+  color: var(--muted);
+  max-width: 540px;
+  margin: 14px auto 0;
+}
+.line {
+  width: 75px;
+  height: 2px;
+  background: linear-gradient(90deg,transparent,#aaa,transparent);
+  margin: 25px auto;
+}
+.panel {
+  background: linear-gradient(145deg,#171717,#090909);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 18px 55px #0005;
+}
+.panel h2 { margin: 0 0 8px; font-size: 23px; }
+.panel-desc { color: var(--muted); margin: 0 0 23px; font-size: 14px; }
+.primary {
+  width: 100%;
+  border: 1px solid white;
+  color: #000;
+  background: white;
+  padding: 14px 22px;
+  border-radius: 13px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: .2s;
+}
+.primary:hover {
+  background: #d5d5d5;
+  transform: translateY(-2px);
+}
+.primary:disabled {
+  cursor: not-allowed;
+  opacity: .4 !important;
+  transform: none;
+}
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--silver);
+}
+.field input, .field select {
+  width: 100%;
+  background: #080808;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  color: white;
+  outline: none;
+}
+.field input:focus, .field select:focus {
+  border-color: #aaa;
+  box-shadow: 0 0 0 3px #aaa2;
+}
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+.quiz-label { color: var(--silver); font-size: 14px; }
+.counter {
+  color: white;
+  background: #111;
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+.progress {
+  height: 7px;
+  background: #292929;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#777,#fff);
+  transition: width .3s;
+}
+.question-card {
+  background: linear-gradient(145deg,#171717,#090909);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px #0003;
+}
+.question-number {
+  color: var(--silver);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+.question-title {
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+.options { display: grid; gap: 10px; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #080808;
+  cursor: pointer;
+  transition: .2s;
+}
+.option:hover:not(.locked) {
+  border-color: #999;
+  background: #151515;
+}
+.option input {
+  accent-color: white;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.option.selected {
+  border-color: #ddd;
+  background: #222;
+  box-shadow: inset 0 0 0 1px #777;
+}
+.option.correct-answer {
+  border-color: #aaa;
+  background: #292929;
+}
+.option.wrong-answer {
+  border-color: #777;
+  background: #191919;
+}
+.option.locked { cursor: default; }
+
+.feedback {
+  display: none;
+  margin-top: 15px;
+  padding: 12px 15px;
+  background: #111;
+  color: white;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  border-radius: 0 0 8px 8px;
+  font-size: 14px;
+}
+.feedback.show { display: block; }
+.feedback.correct { border-bottom-color: var(--green); }
+.feedback.wrong { border-bottom-color: var(--red); }
+
+.finish-wrap { margin-top: 24px; }
+.finish-wrap .note { text-align: center; margin-bottom: 12px; }
+
+.result-head {
+  text-align: center;
+  padding: 20px 10px 28px;
+}
+.result-symbol {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border: 1px solid #888;
+  border-radius: 50%;
+  font-size: 35px;
+  background: #222;
+}
+.score {
+  font-size: 55px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+.score small { font-size: 19px; color: var(--muted); }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+.stat {
+  text-align: center;
+  border: 1px solid var(--border);
+  background: #111;
+  padding: 17px;
+  border-radius: 14px;
+}
+.stat strong { display: block; font-size: 25px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.review-title { margin: 30px 0 15px; font-size: 21px; }
+.review-card {
+  background: #111;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 17px;
+  margin-bottom: 12px;
+}
+.review-card h3 { font-size: 15px; margin: 0 0 10px; }
+.review-card p { margin: 5px 0; font-size: 13px; color: var(--silver); }
+.review-card .answer { color: white; }
+.review-card .status-correct { border-bottom: 3px solid var(--green); padding-bottom: 5px; }
+.review-card .status-wrong { border-bottom: 3px solid var(--red); padding-bottom: 5px; }
+.footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin-top: 45px;
+}
+@media(max-width:600px) {
+  header { padding: 14px 4%; }
+  main { margin-top: 20px; }
+  .panel { padding: 20px; }
+  .question-card { padding: 18px; }
+  .question-title { font-size: 17px; }
+  .hero { padding-top: 30px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="cross">†</div>
+    <div>
+      <div class="brand-name">جذور الإيمان</div>
+      <div class="brand-sub">مسابقات خدمة إعدادي</div>
+    </div>
+  </div>
+  <div class="secretary">أمين الخدمة: أستاذ يوسف مقار</div>
+</header>
+
+<main>
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="hero-cross">†</div>
+      <div class="eyebrow">خدمة إعدادي</div>
+      <h1>جذور الإيمان</h1>
+      <div class="line"></div>
+      <p>أهلاً بيك في مسابقة جديدة. استعد واختبر معلوماتك، وخلي إيمانك ينمو كل يوم.</p>
+    </div>
+    <div class="panel">
+      <h2>مسابقة خدمة إعدادي</h2>
+      <p class="panel-desc">جاوب عن الأسئلة واكتشف نتيجتك فور الانتهاء.</p>
+      <button class="primary" onclick="showScreen('student')">ابدأ المسابقة ←</button>
+    </div>
+  </section>
+
+  <section id="student" class="screen">
+    <div class="hero">
+      <div class="eyebrow">خطوة البداية</div>
+      <h1>بيانات الطالب</h1>
+      <p>اكتب بياناتك قبل ما تبدأ المسابقة.</p>
+    </div>
+    <div class="panel">
+      <h2>أهلاً بيك</h2>
+      <p class="panel-desc">من فضلك املأ البيانات التالية.</p>
+      <form id="studentForm">
+        <div class="field">
+          <label for="studentName">الاسم بالكامل *</label>
+          <input id="studentName" type="text" placeholder="اكتب اسمك بالكامل" required>
+        </div>
+        <div class="field">
+          <label for="studentYear">السنة الدراسية *</label>
+          <select id="studentYear" required>
+            <option value="">اختر السنة الدراسية</option>
+            <option>أولى إعدادي</option>
+            <option>تانية إعدادي</option>
+            <option>تالتة إعدادي</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="studentPhone">رقم التواصل (اختياري)</label>
+          <input id="studentPhone" type="tel" placeholder="يمكنك ترك هذا الحقل فارغًا">
+          <div class="note">رقم التواصل مش إجباري.</div>
+        </div>
+        <button class="primary" type="submit">دخول المسابقة ←</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="hero" style="padding-top:10px">
+      <div class="eyebrow">جذور الإيمان</div>
+      <h1 style="font-size:32px">مسابقة يوحنا اللاهوتي</h1>
+      <p id="welcomeText"></p>
+    </div>
+    <div class="quiz-top">
+      <div class="quiz-label">تقدم المسابقة</div>
+      <div class="counter" id="answeredCount">0 من 15 تمت الإجابة</div>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="questionsContainer"></div>
+    <div class="finish-wrap">
+      <div class="note" id="finishNote">أجب عن جميع الأسئلة لتسليم المسابقة.</div>
+      <button class="primary" id="finishButton" disabled onclick="finishQuiz()">إنهاء المسابقة وتسليم الإجابات</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="result-head">
+      <div class="result-symbol">✦</div>
+      <div class="eyebrow">تم تسليم المسابقة</div>
+      <h1 style="font-size:32px">نتيجتك النهائية</h1>
+      <p id="resultGreeting" style="color:var(--muted)"></p>
+      <div class="line"></div>
+      <div class="score"><span id="scoreValue">0</span><small> / 15</small></div>
+      <div style="color:var(--silver)">درجتك في المسابقة</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="correctCount">0</strong><span>إجابات صحيحة</span></div>
+      <div class="stat"><strong id="wrongCount">0</strong><span>إجابات غير صحيحة</span></div>
+    </div>
+    <div class="panel">
+      <h2>تم استلام إجاباتك</h2>
+      <p class="panel-desc">تقدر تراجع إجاباتك وتشوف الإجابة الصحيحة لكل سؤال.</p>
+      <div class="line"></div>
+      <h2 class="review-title">مراجعة الإجابات</h2>
+      <div id="reviewContainer"></div>
+    </div>
+    <div class="footer">جذور الإيمان · خدمة إعدادي</div>
+  </section>
+
+  <div class="footer" id="mainFooter">† جذور الإيمان †</div>
+</main>
+
+<script>
+const questions = [
+  {
+    q: "السؤال الأول؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الثاني؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الثالث؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الرابع؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الخامس؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال السادس؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال السابع؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الثامن؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال التاسع؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال العاشر؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الحادي عشر؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الثاني عشر؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الثالث عشر؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الرابع عشر؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  },
+  {
+    q: "السؤال الخامس عشر؟",
+    options: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث", "الاختيار الرابع"],
+    answer: 0
+  }
+];
+
+let student = {};
+let answers = Array(questions.length).fill(null);
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("mainFooter").style.display = id === "result" ? "none" : "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.getElementById("studentForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("studentName").value.trim();
+  const year = document.getElementById("studentYear").value;
+  if (!name || !year) return;
+  student = { name, year };
+  document.getElementById("welcomeText").textContent = "بالتوفيق يا " + name;
+  renderQuestions();
+  showScreen("quiz");
+});
+
+function renderQuestions() {
+  const container = document.getElementById("questionsContainer");
+  container.innerHTML = "";
+
+  questions.forEach((question, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const number = document.createElement("div");
+    number.className = "question-number";
+    number.textContent = "السؤال " + (index + 1) + " من " + questions.length;
+
+    const title = document.createElement("div");
+    title.className = "question-title";
+    title.textContent = question.q;
+
+    const options = document.createElement("div");
+    options.className = "options";
+
+    question.options.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      label.className = "option";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "question" + index;
+      radio.value = optionIndex;
+      radio.disabled = answers[index] !== null;
+
+      const text = document.createElement("span");
+      text.textContent = option;
+
+      label.append(radio, text);
+
+      if (answers[index] !== null) {
+        label.classList.add("locked");
+        if (optionIndex === answers[index]) label.classList.add("selected");
+        if (optionIndex === question.answer) label.classList.add("correct-answer");
+        if (answers[index] !== question.answer && optionIndex === answers[index]) {
+          label.classList.add("wrong-answer");
+        }
+        radio.checked = optionIndex === answers[index];
+      }
+
+      radio.addEventListener("change", () => chooseAnswer(index, optionIndex));
+      options.appendChild(label);
+    });
+
+    const feedback = document.createElement("div");
+    feedback.className = "feedback";
+    feedback.id = "feedback" + index;
+
+    if (answers[index] !== null) {
+      feedback.classList.add("show");
+      if (answers[index] === question.answer) {
+        feedback.classList.add("correct");
+        feedback.textContent = "✓ إجابة صحيحة، أحسنت!";
+      } else {
+        feedback.classList.add("wrong");
+        feedback.textContent = "✕ إجابة غير صحيحة. الإجابة الصحيحة: " + question.options[question.answer];
+      }
+    }
+
+    card.append(number, title, options, feedback);
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function chooseAnswer(questionIndex, optionIndex) {
+  if (answers[questionIndex] !== null) return;
+  answers[questionIndex] = optionIndex;
+  renderQuestions();
+}
+
+function updateProgress() {
+  const answered = answers.filter(answer => answer !== null).length;
+  document.getElementById("answeredCount").textContent = answered + " من " + questions.length + " تمت الإجابة";
+  document.getElementById("progressFill").style.width = (answered / questions.length * 100) + "%";
+
+  const finishButton = document.getElementById("finishButton");
+  const finishNote = document.getElementById("finishNote");
+  finishButton.disabled = answered !== questions.length;
+  finishNote.textContent = answered === questions.length
+    ? "أكملت جميع الأسئلة. يمكنك الآن تسليم المسابقة."
+    : "متبقي " + (questions.length - answered) + " سؤال.";
+}
+
+function finishQuiz() {
+  if (answers.some(answer => answer === null)) return;
+
+  const correct = answers.filter((answer, index) => answer === questions[index].answer).length;
+  const wrong = questions.length - correct;
+
+  document.getElementById("scoreValue").textContent = correct;
+  document.getElementById("correctCount").textContent = correct;
+  document.getElementById("wrongCount").textContent = wrong;
+  document.getElementById("resultGreeting").textContent =
+    "أحسنت يا " + student.name + " · " + student.year;
+
+  const review = document.getElementById("reviewContainer");
+  review.innerHTML = "";
+
+  questions.forEach((question, index) => {
+    const card = document.createElement("div");
+    card.className = "review-card";
+
+    const title = document.createElement("h3");
+    title.textContent = (index + 1) + ". " + question.q;
+
+    const yourAnswer = document.createElement("p");
+    yourAnswer.textContent = "إجابتك: " + question.options[answers[index]];
+    yourAnswer.className = "answer";
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.textContent = "الإجابة الصحيحة: " + question.options[question.answer];
+
+    const status = document.createElement("p");
+    const isCorrect = answers[index] === question.answer;
+    status.textContent = isCorrect ? "✓ إجابة صحيحة" : "✕ إجابة غير صحيحة";
+    status.className = isCorrect ? "status-correct" : "status-wrong";
+
+    card.append(title, yourAnswer, correctAnswer, status);
+    review.appendChild(card);
+  });
+
+  showScreen("result");
+}
+</script>
+</body>
+</html>
