@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جذور الإيمان | خدمة إعدادي</title> 
+<title>جذور الإيمان | مسابقة خدمة إعدادي بالمطرانية</title>
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
 :root {
   --bg: #000000;
   --surface: #111111;
@@ -17,16 +17,16 @@
   --green: #16a34a;
   --red: #dc2626;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; font-family: inherit; }
 body {
   margin: 0;
   min-height: 100vh;
   background: radial-gradient(ellipse at 50% -15%, #252525 0%, transparent 48%), #000;
   color: var(--white);
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: "Cairo", Tahoma, Arial, sans-serif;
   line-height: 1.8;
 }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 
 header {
@@ -108,6 +108,12 @@ h1 {
   max-width: 540px;
   margin: 14px auto 0;
 }
+.scripture {
+  color: var(--silver) !important;
+  max-width: 650px !important;
+  font-size: 16px;
+  line-height: 2;
+}
 .line {
   width: 75px;
   height: 2px;
@@ -122,6 +128,7 @@ h1 {
   box-shadow: 0 18px 55px #0005;
 }
 .panel h2 { margin: 0 0 8px; font-size: 23px; }
+.home-panel h2 { text-align: center; }
 .panel-desc { color: var(--muted); margin: 0 0 23px; font-size: 14px; }
 .primary {
   width: 100%;
@@ -253,6 +260,32 @@ h1 {
 }
 .option.locked { cursor: default; }
 
+/* حركة ظهور متتابعة عند دخول المسابقة */
+#quiz.quiz-enter .quiz-top,
+#quiz.quiz-enter .progress,
+#quiz.quiz-enter .question-card,
+#quiz.quiz-enter .finish-wrap {
+  animation: quizReveal .7s cubic-bezier(.2,.75,.25,1) both;
+}
+#quiz.quiz-enter .quiz-top { animation-delay: .08s; }
+#quiz.quiz-enter .progress { animation-delay: .18s; }
+#quiz.quiz-enter .question-card:nth-child(1) { animation-delay: .25s; }
+#quiz.quiz-enter .question-card:nth-child(2) { animation-delay: .34s; }
+#quiz.quiz-enter .question-card:nth-child(3) { animation-delay: .43s; }
+#quiz.quiz-enter .question-card:nth-child(4) { animation-delay: .52s; }
+#quiz.quiz-enter .question-card:nth-child(5) { animation-delay: .61s; }
+#quiz.quiz-enter .question-card:nth-child(n+6) { animation-delay: .68s; }
+#quiz.quiz-enter .finish-wrap { animation-delay: .78s; }
+@keyframes quizReveal {
+  from { opacity: 0; transform: translateY(24px) scale(.985); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.option { animation: optionReveal .45s ease both; }
+@keyframes optionReveal {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 .feedback {
   display: none;
   margin-top: 15px;
@@ -320,6 +353,13 @@ h1 {
 .review-card .answer { color: white; }
 .review-card .status-correct { border-bottom: 3px solid var(--green); padding-bottom: 5px; }
 .review-card .status-wrong { border-bottom: 3px solid var(--red); padding-bottom: 5px; }
+.result-scripture {
+  text-align: center;
+  color: var(--silver);
+  font-size: 15px;
+  line-height: 2;
+  margin: 25px 10px 0;
+}
 .footer {
   text-align: center;
   color: #777;
@@ -343,10 +383,10 @@ h1 {
     <div class="cross">†</div>
     <div>
       <div class="brand-name">جذور الإيمان</div>
-      <div class="brand-sub">مسابقات خدمة إعدادي</div>
+      <div class="brand-sub">مسابقة خدمة إعدادي بالمطرانية</div>
     </div>
   </div>
-  <div class="secretary">أمين الخدمة: أستاذ يوسف مقار</div>
+  <div class="secretary">أمين الخدمة: أ/ يوسف مقار</div>
 </header>
 
 <main>
@@ -356,11 +396,10 @@ h1 {
       <div class="eyebrow">خدمة إعدادي</div>
       <h1>جذور الإيمان</h1>
       <div class="line"></div>
-      <p>أهلاً بيك في مسابقة جديدة. استعد واختبر معلوماتك، وخلي إيمانك ينمو كل يوم.</p>
+      <p class="scripture">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</p>
     </div>
-    <div class="panel">
+    <div class="panel home-panel">
       <h2>مسابقة خدمة إعدادي</h2>
-      <p class="panel-desc">جاوب عن الأسئلة واكتشف نتيجتك فور الانتهاء.</p>
       <button class="primary" onclick="showScreen('student')">ابدأ المسابقة ←</button>
     </div>
   </section>
@@ -372,8 +411,7 @@ h1 {
       <p>اكتب بياناتك قبل ما تبدأ المسابقة.</p>
     </div>
     <div class="panel">
-      <h2>أهلاً بيك</h2>
-      <p class="panel-desc">من فضلك املأ البيانات التالية.</p>
+      <h2>أهلاً بك، من فضلك أكمل البيانات التالية.</h2>
       <form id="studentForm">
         <div class="field">
           <label for="studentName">الاسم بالكامل *</label>
@@ -389,9 +427,8 @@ h1 {
           </select>
         </div>
         <div class="field">
-          <label for="studentPhone">رقم التواصل (اختياري)</label>
-          <input id="studentPhone" type="tel" placeholder="يمكنك ترك هذا الحقل فارغًا">
-          <div class="note">رقم التواصل مش إجباري.</div>
+          <label for="studentPhone">رقم موبايل</label>
+          <input id="studentPhone" type="tel" placeholder="اكتب رقم الموبايل">
         </div>
         <button class="primary" type="submit">دخول المسابقة ←</button>
       </form>
@@ -400,7 +437,7 @@ h1 {
 
   <section id="quiz" class="screen">
     <div class="hero" style="padding-top:10px">
-      <div class="eyebrow">جذور الإيمان</div>
+      <div class="eyebrow">مسابقة خدمة إعدادي بالمطرانية</div>
       <h1 style="font-size:32px">مسابقة يوحنا اللاهوتي</h1>
       <p id="welcomeText"></p>
     </div>
@@ -413,6 +450,7 @@ h1 {
     <div class="finish-wrap">
       <div class="note" id="finishNote">أجب عن جميع الأسئلة لتسليم المسابقة.</div>
       <button class="primary" id="finishButton" disabled onclick="finishQuiz()">إنهاء المسابقة وتسليم الإجابات</button>
+      <p class="result-scripture">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ» (أمثال 2: 6)</p>
     </div>
   </section>
 
@@ -437,6 +475,7 @@ h1 {
       <h2 class="review-title">مراجعة الإجابات</h2>
       <div id="reviewContainer"></div>
     </div>
+    <p class="result-scripture">«كُنْ أَمِينًا إِلَى الْمَوْتِ فَسَأُعْطِيكَ إِكْلِيلَ الْحَيَاةِ» (رؤيا 2: 10)</p>
     <div class="footer">جذور الإيمان · خدمة إعدادي</div>
   </section>
 
@@ -467,8 +506,14 @@ let answers = Array(questions.length).fill(null);
 
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+  const target = document.getElementById(id);
+  target.classList.add("active");
   document.getElementById("mainFooter").style.display = id === "result" ? "none" : "block";
+  if (id === "quiz") {
+    target.classList.remove("quiz-enter");
+    void target.offsetWidth;
+    target.classList.add("quiz-enter");
+  }
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
@@ -505,6 +550,7 @@ function renderQuestions() {
     question.options.forEach((option, optionIndex) => {
       const label = document.createElement("label");
       label.className = "option";
+      label.style.animationDelay = (optionIndex * 70) + "ms";
 
       const radio = document.createElement("input");
       radio.type = "radio";
@@ -554,9 +600,47 @@ function renderQuestions() {
 }
 
 function chooseAnswer(questionIndex, optionIndex) {
+  // تسجيل الاختيار داخل الصفحة بدون إعادة بناء الأسئلة أو إعادة تحميلها
   if (answers[questionIndex] !== null) return;
+
   answers[questionIndex] = optionIndex;
-  renderQuestions();
+
+  const question = questions[questionIndex];
+  const card = document.querySelectorAll("#questionsContainer .question-card")[questionIndex];
+  if (!card) {
+    updateProgress();
+    return;
+  }
+
+  const optionLabels = card.querySelectorAll(".option");
+  optionLabels.forEach((label, index) => {
+    const radio = label.querySelector("input");
+    if (radio) {
+      radio.disabled = true;
+      radio.checked = index === optionIndex;
+    }
+
+    label.classList.add("locked");
+    if (index === optionIndex) label.classList.add("selected");
+    if (index === question.answer) label.classList.add("correct-answer");
+    if (index === optionIndex && optionIndex !== question.answer) {
+      label.classList.add("wrong-answer");
+    }
+  });
+
+  const feedback = card.querySelector(".feedback");
+  if (feedback) {
+    feedback.classList.add("show");
+    if (optionIndex === question.answer) {
+      feedback.classList.add("correct");
+      feedback.textContent = "✓ إجابة صحيحة، أحسنت!";
+    } else {
+      feedback.classList.add("wrong");
+      feedback.textContent = "✕ إجابة غير صحيحة. الإجابة الصحيحة: " + question.options[question.answer];
+    }
+  }
+
+  updateProgress();
 }
 
 function updateProgress() {
