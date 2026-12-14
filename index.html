@@ -120,7 +120,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
   <div class="footer" id="mainFooter">† جذور الإيمان †</div>
 </main>
 <script>
-const GATEWAY_URL = "https://polar-sister-booking-citation.trycloudflare.com/submit";
+const GATEWAY_URL = "https://script.google.com/macros/s/AKfycbzWttu6N8-fzFMgxTMB07E26AQZm6M2JQ5BK75I932kI90FvbnVTvXxw5P1j60dmAO1/exec";
 
 const questions = [
   {q:"ما اسم والد يوحنا اللاهوتي؟",options:["زكريا","زبدى","يوسف","سمعان"],answer:1},
@@ -243,17 +243,18 @@ async function sendSubmission(){
   retryContainer.innerHTML="";
   setSubmissionStatus("جاري إرسال المشاركة... من فضلك انتظر.","");
   try{
-    const response=await fetch(GATEWAY_URL,{
+    // Google Apps Script لا يسمح بقراءة الرد من موقع GitHub Pages عبر CORS.
+    // نستخدم طلبًا بسيطًا بدون قراءة الرد، مع بقاء جسم البيانات بصيغة JSON.
+    await fetch(GATEWAY_URL,{
       method:"POST",
-      mode:"cors",
-      headers:{"Content-Type":"application/json"},
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=UTF-8"},
       body:JSON.stringify(submissionPayload)
     });
-    if(!response.ok)throw new Error("HTTP "+response.status);
     submissionSent=true;
-    setSubmissionStatus("تم إرسال طلب تسجيل المشاركة بنجاح إلى النظام.","success");
+    setSubmissionStatus("تم إرسال المشاركة إلى Google Sheets. يمكنك مراجعة الشيت للتأكد من ظهورها.","success");
   }catch(error){
-    setSubmissionStatus("تعذر إرسال المشاركة حاليًا. تأكد من اتصال الإنترنت وأن نافذة الاتصال تعمل، ثم اضغط إعادة المحاولة.","error");
+    setSubmissionStatus("تعذر إرسال المشاركة. تأكد من اتصال الإنترنت ثم اضغط إعادة المحاولة.","error");
     const retry=document.createElement("button");
     retry.type="button";retry.className="retry-button";retry.textContent="إعادة المحاولة";
     retry.addEventListener("click",sendSubmission);
