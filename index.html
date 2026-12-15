@@ -35,9 +35,6 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 .field input,.field select{width:100%;background:#080808;border:1px solid var(--border);border-radius:12px;padding:14px;color:white;outline:none}
 .field input:focus,.field select:focus{border-color:#aaa;box-shadow:0 0 0 3px #aaa2}
 .note{color:var(--muted);font-size:12px;margin-top:5px}
-.gate-status{margin:0 0 16px;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:#080808;text-align:center;color:var(--silver);font-size:14px}
-.gate-status.open{border-color:#477a58;color:#c7f2d2}
-.gate-status.closed{border-color:#8b4444;color:#ffd0d0}
 .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
 .quiz-label{color:var(--silver);font-size:14px}
 .counter{color:white;background:#111;border:1px solid var(--border);padding:5px 13px;border-radius:30px;font-size:13px}
@@ -92,9 +89,18 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
   <div class="secretary">أمين الخدمة: أ/ يوسف مقار</div>
 </header>
 <main>
-  <section id="home" class="screen active">
+  <section id="gateLoading" class="screen active">
+    <div class="hero"><div class="hero-cross">†</div><div class="eyebrow">جذور الإيمان</div><h1>جارٍ التحقق من المسابقة</h1><p class="scripture">من فضلك انتظر لحظة...</p></div>
+  </section>
+  <section id="closed" class="screen">
+    <div class="hero"><div class="hero-cross">†</div><div class="eyebrow">جذور الإيمان</div><h1>انتهى وقت المسابقة</h1><div class="line"></div><p class="scripture">المسابقة مغلقة حاليًا. شكرًا لاهتمامك ومشاركتك، تابعونا في المسابقات القادمة.</p></div>
+  </section>
+  <section id="connectionError" class="screen">
+    <div class="hero"><div class="hero-cross">†</div><div class="eyebrow">جذور الإيمان</div><h1>تعذر التحقق من المسابقة</h1><div class="line"></div><p class="scripture">تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.</p><button class="primary" type="button" onclick="checkQuizStatus()">إعادة المحاولة</button></div>
+  </section>
+  <section id="home" class="screen">
     <div class="hero"><div class="hero-cross">†</div><div class="eyebrow">خدمة إعدادي</div><h1>جذور الإيمان</h1><div class="line"></div><p class="scripture">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</p></div>
-    <div class="panel home-panel"><h2>مسابقة خدمة إعدادي</h2><div id="gateStatus" class="gate-status">جاري التحقق من حالة المسابقة...</div><button id="startButton" class="primary" onclick="startStudentFlow()" disabled>ابدأ المسابقة ←</button></div>
+    <div class="panel home-panel"><h2>مسابقة خدمة إعدادي</h2><button class="primary" onclick="showScreen('student')">ابدأ المسابقة ←</button></div>
   </section>
   <section id="student" class="screen">
     <div class="hero"><div class="eyebrow">خطوة البداية</div><h1>بيانات الطالب</h1><p>اكتب بياناتك قبل ما تبدأ المسابقة.</p></div>
@@ -104,8 +110,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
         <div class="field"><label for="studentYear">السنة الدراسية *</label><select id="studentYear" required><option value="">اختر السنة الدراسية</option><option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option></select></div>
         <div class="field"><label for="studentCode">كود الطالب *</label><input id="studentCode" type="text" placeholder="اكتب كود الطالب" autocomplete="off" required></div>
         <div class="field"><label for="studentPhone">رقم موبايل (اختياري)</label><input id="studentPhone" type="tel" placeholder="اتركه فارغًا إذا لم يكن مطلوبًا" autocomplete="tel"><div class="note">لا تكتب رقمك إلا إذا كان مطلوبًا وبموافقة ولي أمرك.</div></div>
-        <div id="studentGateStatus" class="gate-status">سيتم التحقق من حالة المسابقة قبل البدء.</div>
-        <button id="enterQuizButton" class="primary" type="submit">دخول المسابقة ←</button>
+        <button class="primary" type="submit">دخول المسابقة ←</button>
       </form>
     </div>
   </section>
@@ -126,23 +131,59 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 </main>
 <script>
 const GATEWAY_URL = "https://script.google.com/macros/s/AKfycbzWttu6N8-fzFMgxTMB07E26AQZm6M2JQ5BK75I932kI90FvbnVTvXxw5P1j60dmAO1/exec";
+const QUIZ_NAME = "يوحنا";
+let quizIsOpen = false;
+
+function checkQuizStatus(){
+  quizIsOpen = false;
+  showScreen("gateLoading");
+  const callbackName = "quizStatusCallback_" + Date.now() + "_" + Math.floor(Math.random()*100000);
+  let finished = false;
+  const script = document.createElement("script");
+  const cleanup = () => {
+    if(script.parentNode) script.parentNode.removeChild(script);
+    try { delete window[callbackName]; } catch(e) { window[callbackName] = undefined; }
+  };
+  const timeout = setTimeout(() => {
+    if(finished) return;
+    finished = true; cleanup(); showScreen("connectionError");
+  }, 12000);
+  window[callbackName] = function(result){
+    if(finished) return;
+    finished = true; clearTimeout(timeout); cleanup();
+    if(result && result.success === true && result.open === true){
+      quizIsOpen = true;
+      showScreen("home");
+    } else if(result && result.success === true && result.open === false){
+      showScreen("closed");
+    } else {
+      showScreen("connectionError");
+    }
+  };
+  script.onerror = function(){
+    if(finished) return;
+    finished = true; clearTimeout(timeout); cleanup(); showScreen("connectionError");
+  };
+  script.src = GATEWAY_URL + "?quiz=" + encodeURIComponent(QUIZ_NAME) + "&callback=" + encodeURIComponent(callbackName) + "&_=" + Date.now();
+  document.head.appendChild(script);
+}
 
 const questions = [
-  {q:"اتبع يوحنا الحبيب المسيح وهو عنده كام سنة؟",options:["55","52","59","33"],answer:0},
-  {q:"التلميذ يوحنا كرز بالمسيح فين؟",options:["أورشليم","آسيا","أنطاكية","مصر"],answer:0},
-  {q:"يوحنا كان أخو مين؟",options:["متى","يعقوب","أندراوس","بطرس"],answer:1},
-  {q:"متى قال يسوع ليوحنا أن يرعى أمه؟",options:["بستان جثسيماني","بعد القيامة","العشاء الأخير","على الصليب"],answer:3},
-  {q:"شهد يوحنا بالمسيح أمام اليهود فين؟",options:["محكمة السنهدريم","مجمع اليهود","مصر","خيمة الاجتماع"],answer:0},
-  {q:"زبدي والد يوحنا كان يعمل إيه؟",options:["التجارة","الفلاحة","الصيد","الطب"],answer:2},
-  {q:"عاش يوحنا كام سنة؟",options:["90","122","82","72"],answer:0},
-  {q:"كم كان عدد التلاميذ المقربين للمسيح؟",options:["3","4","1","5"],answer:0},
-  {q:"شهد القديس آلامه على يد الإمبراطور مين؟",options:["قسطنطين","دومتيان","تيطس","دقلديانوس"],answer:1},
-  {q:"نُفي القديس يوحنا إلى أين؟",options:["أفسس","كريت","روما","بطمس"],answer:3},
-  {q:"كم سنة قضاها القديس أثناء نفيه؟",options:["سنة ونصف","سنتين","سنة","سنتين ونصف"],answer:0},
-  {q:"كتب القديس سفر الرؤيا وهو فين؟",options:["بطمس","أورشليم","روما","أنطاكية"],answer:0},
-  {q:"كتب القديس يوحنا الحبيب كام رسالة؟",options:["3","4","1","5"],answer:0},
+  {q:"ما اسم والد يوحنا اللاهوتي؟",options:["زكريا","زبدى","يوسف","سمعان"],answer:1},
+  {q:"من هو أخو يوحنا اللاهوتي؟",options:["بطرس","أندراوس","يعقوب","توما"],answer:2},
+  {q:"كان يوحنا اللاهوتي من ضمن:",options:["الاثني عشر تلميذًا","السبعين رسولًا","الأنبياء","الملوك"],answer:0},
+  {q:"بماذا يُعرف يوحنا في إنجيله؟",options:["التلميذ الذي كان يسوع يحبه","رئيس الكهنة","يوحنا المعمدان","الكاتب"],answer:0},
+  {q:"ما أول معجزة يذكرها إنجيل يوحنا؟",options:["إشباع الجموع","إقامة لعازر","تحويل الماء إلى خمر","شفاء المولود أعمى"],answer:2},
+  {q:"أين حدثت معجزة تحويل الماء إلى خمر؟",options:["أورشليم","قانا الجليل","بيت لحم","الناصرة"],answer:1},
+  {q:"من الذي أقامه المسيح من الموت؟",options:["ابن أرملة نايين","لعازر","ابنة يايرس","يوحنا"],answer:1},
+  {q:"بأي عبارة يبدأ إنجيل يوحنا؟",options:["وكان في تلك الأيام","في البدء كان الكلمة","خرج الزارع ليزرع","وفي اليوم الثالث"],answer:1},
+  {q:"كم رسالة تنسب تقليديًا إلى يوحنا؟",options:["واحدة","اثنتان","ثلاث","أربع"],answer:2},
   {q:"ما السفر الآخر المنسوب تقليديًا إلى يوحنا؟",options:["أعمال الرسل","الرؤيا","العبرانيين","التكوين"],answer:1},
-  {q:"ما المعجزة التي ذُكرت في إنجيل يوحنا فقط؟",options:["التجلي","تحويل الماء إلى خمر","إشباع الجموع","شفاء المولود أعمى"],answer:1}
+  {q:"ما الجزيرة المرتبطة برؤيا يوحنا؟",options:["قبرص","كريت","بطمس","رودس"],answer:2},
+  {q:"من أوصى بها المسيح ليوحنا عند الصليب؟",options:["مريم المجدلية","أمه مريم","مرثا","إليصابات"],answer:1},
+  {q:"أي عبارة وردت في رسالة يوحنا الأولى؟",options:["الله محبة","الرب راعيّ","أنا هو الطريق","طوبى للمساكين"],answer:0},
+  {q:"ما الرمز التقليدي لإنجيل يوحنا؟",options:["الأسد","الثور","النسر","الإنسان"],answer:2},
+  {q:"أي إنجيل يتحدث عن نيقوديموس؟",options:["متى","مرقس","لوقا","يوحنا"],answer:3}
 ];
 
 let student = {};
@@ -150,81 +191,6 @@ let answers = Array(questions.length).fill(null);
 let submissionPayload = null;
 let isSubmitting = false;
 let submissionSent = false;
-let quizOpen = false;
-let gateCheckInProgress = false;
-
-function setGateStatus(message,type){
-  const homeStatus=document.getElementById("gateStatus");
-  const studentStatus=document.getElementById("studentGateStatus");
-  [homeStatus,studentStatus].forEach(el=>{
-    if(!el)return;
-    el.textContent=message;
-    el.className="gate-status"+(type?" "+type:"");
-  });
-}
-
-function checkQuizStatus(){
-  if(gateCheckInProgress){
-    return Promise.resolve(quizOpen);
-  }
-  gateCheckInProgress=true;
-  return new Promise(resolve=>{
-    const callbackName="__quizGateCallback";
-    let finished=false;
-    const script=document.createElement("script");
-    const timeout=setTimeout(()=>{
-      if(finished)return;
-      finished=true;
-      gateCheckInProgress=false;
-      script.remove();
-      quizOpen=false;
-      setGateStatus("تعذر التحقق من حالة المسابقة. حاول تحديث الصفحة.", "closed");
-      document.getElementById("startButton").disabled=true;
-      resolve(false);
-    },10000);
-
-    window[callbackName]=(data)=>{
-      if(finished)return;
-      finished=true;
-      clearTimeout(timeout);
-      gateCheckInProgress=false;
-      script.remove();
-      quizOpen=!!(data && data.success===true && data.open===true);
-      if(quizOpen){
-        setGateStatus("المسابقة مفتوحة حاليًا. بالتوفيق!", "open");
-        document.getElementById("startButton").disabled=false;
-      }else{
-        setGateStatus("المسابقة مغلقة حاليًا. تابع مع أمين الخدمة لمعرفة موعد فتحها.", "closed");
-        document.getElementById("startButton").disabled=true;
-      }
-      resolve(quizOpen);
-      delete window[callbackName];
-    };
-
-    script.onerror=()=>{
-      if(finished)return;
-      finished=true;
-      clearTimeout(timeout);
-      gateCheckInProgress=false;
-      script.remove();
-      quizOpen=false;
-      setGateStatus("تعذر الاتصال بخدمة المسابقة. حاول تحديث الصفحة.", "closed");
-      document.getElementById("startButton").disabled=true;
-      resolve(false);
-      delete window[callbackName];
-    };
-
-    script.src=GATEWAY_URL+"?callback="+callbackName+"&_="+Date.now();
-    document.head.appendChild(script);
-  });
-}
-
-async function startStudentFlow(){
-  document.getElementById("startButton").disabled=true;
-  const isOpen=await checkQuizStatus();
-  if(isOpen)showScreen("student");
-  else document.getElementById("startButton").disabled=true;
-}
 
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
@@ -235,29 +201,18 @@ function showScreen(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.getElementById("studentForm").addEventListener("submit",async function(e){
+document.getElementById("studentForm").addEventListener("submit",function(e){
   e.preventDefault();
-  const enterButton=document.getElementById("enterQuizButton");
-  enterButton.disabled=true;
-  setGateStatus("جاري التحقق من أن المسابقة ما زالت مفتوحة...", "");
-  const isOpen=await checkQuizStatus();
-  if(!isOpen){
-    setGateStatus("المسابقة مغلقة حاليًا، ولا يمكن بدء الإجابة.", "closed");
-    enterButton.disabled=false;
-    showScreen("home");
-    return;
-  }
+  if(!quizIsOpen){showScreen("closed");return;}
   const name=document.getElementById("studentName").value.trim();
   const year=document.getElementById("studentYear").value;
   const studentCode=document.getElementById("studentCode").value.trim();
   const phone=document.getElementById("studentPhone").value.trim();
-  if(!name||!year||!studentCode){enterButton.disabled=false;return;}
+  if(!name||!year||!studentCode)return;
   student={name,year,studentCode,phone};
   document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
-  answers=Array(questions.length).fill(null);
   renderQuestions();
   showScreen("quiz");
-  enterButton.disabled=false;
 });
 
 function renderQuestions(){
@@ -331,11 +286,17 @@ function setSubmissionStatus(message,type){
 
 async function sendSubmission(){
   if(!submissionPayload||isSubmitting||submissionSent)return;
+  if(!quizIsOpen){
+    setSubmissionStatus("المسابقة مغلقة حاليًا، ولم يتم إرسال المشاركة.","error");
+    return;
+  }
   isSubmitting=true;
   const retryContainer=document.getElementById("retryContainer");
   retryContainer.innerHTML="";
   setSubmissionStatus("جاري إرسال المشاركة... من فضلك انتظر.","");
   try{
+    // Google Apps Script لا يسمح بقراءة الرد من موقع GitHub Pages عبر CORS.
+    // نستخدم طلبًا بسيطًا بدون قراءة الرد، مع بقاء جسم البيانات بصيغة JSON.
     await fetch(GATEWAY_URL,{
       method:"POST",
       mode:"no-cors",
@@ -343,7 +304,7 @@ async function sendSubmission(){
       body:JSON.stringify(submissionPayload)
     });
     submissionSent=true;
-    setSubmissionStatus("تم إرسال طلب المشاركة. راجع Google Sheets للتأكد من تسجيله.","success");
+    setSubmissionStatus("تم إرسال المشاركة إلى Google Sheets. يمكنك مراجعة الشيت للتأكد من ظهورها.","success");
   }catch(error){
     setSubmissionStatus("تعذر إرسال المشاركة. تأكد من اتصال الإنترنت ثم اضغط إعادة المحاولة.","error");
     const retry=document.createElement("button");
@@ -355,17 +316,8 @@ async function sendSubmission(){
   }
 }
 
-async function finishQuiz(){
+function finishQuiz(){
   if(answers.some(a=>a===null)||submissionPayload)return;
-  const finishButton=document.getElementById("finishButton");
-  finishButton.disabled=true;
-  const isOpen=await checkQuizStatus();
-  if(!isOpen){
-    alert("المسابقة اتقفلت حاليًا، ولم يتم إرسال المشاركة. تواصل مع أمين الخدمة.");
-    finishButton.disabled=false;
-    showScreen("home");
-    return;
-  }
   const correct=answers.filter((answer,index)=>answer===questions[index].answer).length;
   const wrong=questions.length-correct;
   document.getElementById("scoreValue").textContent=correct;
@@ -392,6 +344,7 @@ async function finishQuiz(){
   }));
 
   submissionPayload={
+    quizName:QUIZ_NAME,
     name:student.name,
     year:student.year,
     studentCode:student.studentCode,
@@ -405,11 +358,8 @@ async function finishQuiz(){
   sendSubmission();
 }
 
-// تحديث الحالة عند فتح الموقع، ثم إعادة فحصها دوريًا حتى تظهر تغييرات OPEN/CLOSED.
-checkQuizStatus();
-setInterval(()=>{
-  if(!gateCheckInProgress)checkQuizStatus();
-},30000);
+// التحقق من حالة المسابقة قبل إظهار الصفحة الرئيسية أو بيانات الطالب.
+document.addEventListener("DOMContentLoaded", checkQuizStatus);
 </script>
 </body>
 </html>
