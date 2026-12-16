@@ -12,7 +12,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#2
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 header{padding:18px 6%;border-bottom:1px solid var(--border);background:#000;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:13px}
-.cross{width:42px;height:42px;border:1px solid #777;border-radius:12px;display:grid;place-items:center;color:white;font-size:27px;background:linear-gradient(145deg,#292929,#080808)}
+.brand-logo{width:64px;height:64px;object-fit:contain;display:block;flex-shrink:0}
 .brand-name{font-size:18px;font-weight:bold}.brand-sub{color:var(--muted);font-size:12px}
 .secretary{color:var(--silver);font-size:13px;border:1px solid var(--border);border-radius:30px;padding:7px 15px;background:#111}
 main{width:min(900px,92%);margin:45px auto 70px}
@@ -85,7 +85,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 </head>
 <body>
 <header>
-  <div class="brand"><div class="cross">†</div><div><div class="brand-name">جذور الإيمان</div><div class="brand-sub">مسابقة خدمة إعدادي بالمطرانية</div></div></div>
+  <div class="brand"><img class="brand-logo" src="logo.ico" alt="شعار جذور الإيمان"><div><div class="brand-name">جذور الإيمان</div><div class="brand-sub">مسابقة خدمة إعدادي بالمطرانية</div></div></div>
   <div class="secretary">أمين الخدمة: أ/ يوسف مقار</div>
 </header>
 <main>
