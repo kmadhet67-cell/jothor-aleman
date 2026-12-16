@@ -103,7 +103,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
         <div class="field"><label for="studentName">الاسم بالكامل *</label><input id="studentName" type="text" placeholder="اكتب اسمك بالكامل" autocomplete="name" required></div>
         <div class="field"><label for="studentYear">السنة الدراسية *</label><select id="studentYear" required><option value="">اختر السنة الدراسية</option><option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option></select></div>
         <div class="field"><label for="studentCode">كود الطالب *</label><input id="studentCode" type="text" placeholder="اكتب كود الطالب" autocomplete="off" required></div>
-        <div class="field"><label for="studentPhone">رقم موبايل</label><input id="studentPhone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="studentPhone">رقم موبايل</label><input id="studentPhone" type="tel" placeholder="اكتب رقم الموبايل" autocomplete="tel"></div>
         <button class="primary" type="submit">دخول المسابقة ←</button>
       </form>
     </div>
@@ -124,7 +124,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
   <div class="footer" id="mainFooter">† جذور الإيمان †</div>
 </main>
 <script>
-const GATEWAY_URL = "https://polar-sister-booking-citation.trycloudflare.com/submit";
+const GATEWAY_URL = "https://script.google.com/macros/s/AKfycbzF0PVAzGBfSH2Ck-eGQHlTwGQT8CZ5i06DpmfObcQPq3FbScAblE3yRk05-yEUZ0uq/exec";
 
 const questions = [
   {q:"اتبع يوحنا الحبيب المسيح وهو عنده كام سنة؟",options:["25","20","29","33"],answer:0},
@@ -159,17 +159,70 @@ function showScreen(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.getElementById("studentForm").addEventListener("submit",function(e){
+let statusCheckCounter = 0;
+
+function checkQuizOpen(){
+  return new Promise((resolve,reject)=>{
+    const callbackName="quizStatusCallback"+(++statusCheckCounter);
+    const script=document.createElement("script");
+    let finished=false;
+    const cleanup=()=>{
+      if(finished)return;
+      finished=true;
+      delete window[callbackName];
+      script.remove();
+      clearTimeout(timeout);
+    };
+    const timeout=setTimeout(()=>{
+      cleanup();
+      reject(new Error("انتهت مهلة فحص حالة المسابقة"));
+    },15000);
+
+    window[callbackName]=(result)=>{
+      cleanup();
+      if(result&&result.success===true){
+        resolve(result.open===true);
+      }else{
+        reject(new Error((result&&result.message)||"تعذر قراءة حالة المسابقة"));
+      }
+    };
+
+    script.onerror=()=>{
+      cleanup();
+      reject(new Error("تعذر الاتصال بـ Google Apps Script"));
+    };
+    script.src=GATEWAY_URL+"?callback="+encodeURIComponent(callbackName);
+    document.head.appendChild(script);
+  });
+}
+
+document.getElementById("studentForm").addEventListener("submit",async function(e){
   e.preventDefault();
   const name=document.getElementById("studentName").value.trim();
   const year=document.getElementById("studentYear").value;
   const studentCode=document.getElementById("studentCode").value.trim();
   const phone=document.getElementById("studentPhone").value.trim();
   if(!name||!year||!studentCode)return;
-  student={name,year,studentCode,phone};
-  document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
-  renderQuestions();
-  showScreen("quiz");
+
+  const submitButton=this.querySelector('button[type="submit"]');
+  submitButton.disabled=true;
+  submitButton.textContent="جاري التحقق من حالة المسابقة...";
+  try{
+    const isOpen=await checkQuizOpen();
+    if(!isOpen){
+      alert("المسابقة مغلقة حاليًا.");
+      return;
+    }
+    student={name,year,studentCode,phone};
+    document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
+    renderQuestions();
+    showScreen("quiz");
+  }catch(error){
+    alert("تعذر التأكد من حالة المسابقة. تأكد من نشر Apps Script كـ Web App وإتاحة الوصول لأي شخص، ثم حاول مرة أخرى.");
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent="دخول المسابقة ←";
+  }
 });
 
 function renderQuestions(){
@@ -248,15 +301,14 @@ async function sendSubmission(){
   retryContainer.innerHTML="";
   setSubmissionStatus("جاري إرسال المشاركة... من فضلك انتظر.","");
   try{
-    const response=await fetch(GATEWAY_URL,{
+    await fetch(GATEWAY_URL,{
       method:"POST",
-      mode:"cors",
-      headers:{"Content-Type":"application/json"},
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify(submissionPayload)
     });
-    if(!response.ok)throw new Error("HTTP "+response.status);
     submissionSent=true;
-    setSubmissionStatus("تم إرسال طلب تسجيل المشاركة بنجاح إلى النظام.","success");
+    setSubmissionStatus("تم إرسال طلب المشاركة إلى Google Apps Script. راجع ورقة النتائج للتأكد من تسجيلها.","success");
   }catch(error){
     setSubmissionStatus("تعذر إرسال المشاركة حاليًا. تأكد من اتصال الإنترنت وأن نافذة الاتصال تعمل، ثم اضغط إعادة المحاولة.","error");
     const retry=document.createElement("button");
