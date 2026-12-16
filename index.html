@@ -34,8 +34,11 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 .primary:hover{background:#d5d5d5;transform:translateY(-2px)}
 .primary:disabled{cursor:not-allowed;opacity:.4!important;transform:none}
 .field{margin-bottom:18px}.field label{display:block;margin-bottom:8px;font-size:14px;color:var(--silver)}
-.field input,.field select{width:100%;background:#080808;border:1px solid var(--border);border-radius:12px;padding:14px;color:white;outline:none}
+ .field input,.field select{width:100%;background:#080808;border:1px solid var(--border);border-radius:12px;padding:14px;color:white;outline:none}
 .field input:focus,.field select:focus{border-color:#aaa;box-shadow:0 0 0 3px #aaa2}
+#studentPhone{direction:rtl;text-align:right}
+.gate-status{color:var(--silver);text-align:center;font-size:14px;margin:0 0 14px}
+.gate-status.error{color:#ffd0d0}
 .note{color:var(--muted);font-size:12px;margin-top:5px}
 .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
 .quiz-label{color:var(--silver);font-size:14px}
@@ -94,7 +97,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 <main>
   <section id="home" class="screen active">
     <div class="hero"><img class="hero-logo" src="logo.png" alt="شعار خدمة إعدادي"><h1>جذور الإيمان</h1><div class="line"></div><p class="scripture">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</p></div>
-    <div class="panel home-panel"><h2>مسابقة خدمة إعدادي</h2><button class="primary" onclick="showScreen('student')">ابدأ المسابقة ←</button></div>
+    <div class="panel home-panel"><h2>مسابقة خدمة إعدادي</h2><p id="quizGateStatus" class="gate-status" role="status" aria-live="polite">جاري التحقق من حالة المسابقة...</p><button class="primary" id="startQuizButton" disabled onclick="startQuiz()">جاري التحقق...</button></div>
   </section>
   <section id="student" class="screen">
     <div class="hero"><div class="eyebrow">خطوة البداية</div><h1>بيانات الطالب</h1><p>اكتب بياناتك قبل ما تبدأ المسابقة.</p></div>
@@ -125,6 +128,71 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 </main>
 <script>
 const GATEWAY_URL = "https://script.google.com/macros/s/AKfycbzF0PVAzGBfSH2Ck-eGQHlTwGQT8CZ5i06DpmfObcQPq3FbScAblE3yRk05-yEUZ0uq/exec";
+
+let quizIsOpen = false;
+let quizStatusVerified = false;
+let quizStatusScript = null;
+let quizStatusTimer = null;
+
+// التحقق من حالة المسابقة مباشرة من ورقة Control عبر Apps Script (JSONP)
+function checkQuizStatus(onOpen){
+  const status=document.getElementById("quizGateStatus");
+  const button=document.getElementById("startQuizButton");
+  quizStatusVerified=false;
+  button.disabled=true;
+  button.textContent="جاري التحقق...";
+  status.classList.remove("error");
+  status.textContent="جاري التحقق من حالة المسابقة...";
+
+  if(quizStatusScript){quizStatusScript.remove();quizStatusScript=null;}
+  if(quizStatusTimer)clearTimeout(quizStatusTimer);
+
+  window.handleQuizStatus=function(result){
+    if(quizStatusScript){quizStatusScript.remove();quizStatusScript=null;}
+    if(quizStatusTimer)clearTimeout(quizStatusTimer);
+    quizStatusVerified=true;
+    quizIsOpen=!!(result&&result.success&&result.open);
+    if(quizIsOpen){
+      status.textContent="المسابقة متاحة الآن. يمكنك البدء.";
+      status.classList.remove("error");
+      button.disabled=false;
+      button.textContent="ابدأ المسابقة ←";
+      if(typeof onOpen==="function")onOpen();
+    }else{
+      status.textContent=(result&&result.message)?result.message:"المسابقة منتهية حاليًا.";
+      if(result&&result.success)status.textContent="المسابقة منتهية حاليًا.";
+      status.classList.add("error");
+      button.disabled=false;
+      button.textContent="إعادة التحقق";
+    }
+  };
+
+  quizStatusScript=document.createElement("script");
+  quizStatusScript.src=GATEWAY_URL+"?callback=handleQuizStatus&_="+Date.now();
+  quizStatusScript.onerror=function(){
+    if(quizStatusScript){quizStatusScript.remove();quizStatusScript=null;}
+    if(quizStatusTimer)clearTimeout(quizStatusTimer);
+    quizStatusVerified=false;quizIsOpen=false;
+    status.textContent="تعذر التحقق من حالة المسابقة. اضغط إعادة التحقق.";
+    status.classList.add("error");
+    button.disabled=false;button.textContent="إعادة التحقق";
+  };
+  document.head.appendChild(quizStatusScript);
+  quizStatusTimer=setTimeout(function(){
+    if(!quizStatusVerified){
+      if(quizStatusScript){quizStatusScript.remove();quizStatusScript=null;}
+      status.textContent="انتهت مهلة التحقق. اضغط إعادة التحقق.";
+      status.classList.add("error");
+      button.disabled=false;button.textContent="إعادة التحقق";
+    }
+  },12000);
+}
+
+function startQuiz(){
+  checkQuizStatus(function(){showScreen("student");});
+}
+
+window.addEventListener("load",function(){checkQuizStatus();});
 
 const questions = [
   {q:"اتبع يوحنا الحبيب المسيح وهو عنده كام سنة؟",options:["25","20","29","33"],answer:0},
@@ -159,70 +227,17 @@ function showScreen(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-let statusCheckCounter = 0;
-
-function checkQuizOpen(){
-  return new Promise((resolve,reject)=>{
-    const callbackName="quizStatusCallback"+(++statusCheckCounter);
-    const script=document.createElement("script");
-    let finished=false;
-    const cleanup=()=>{
-      if(finished)return;
-      finished=true;
-      delete window[callbackName];
-      script.remove();
-      clearTimeout(timeout);
-    };
-    const timeout=setTimeout(()=>{
-      cleanup();
-      reject(new Error("انتهت مهلة فحص حالة المسابقة"));
-    },15000);
-
-    window[callbackName]=(result)=>{
-      cleanup();
-      if(result&&result.success===true){
-        resolve(result.open===true);
-      }else{
-        reject(new Error((result&&result.message)||"تعذر قراءة حالة المسابقة"));
-      }
-    };
-
-    script.onerror=()=>{
-      cleanup();
-      reject(new Error("تعذر الاتصال بـ Google Apps Script"));
-    };
-    script.src=GATEWAY_URL+"?callback="+encodeURIComponent(callbackName);
-    document.head.appendChild(script);
-  });
-}
-
-document.getElementById("studentForm").addEventListener("submit",async function(e){
+document.getElementById("studentForm").addEventListener("submit",function(e){
   e.preventDefault();
   const name=document.getElementById("studentName").value.trim();
   const year=document.getElementById("studentYear").value;
   const studentCode=document.getElementById("studentCode").value.trim();
   const phone=document.getElementById("studentPhone").value.trim();
   if(!name||!year||!studentCode)return;
-
-  const submitButton=this.querySelector('button[type="submit"]');
-  submitButton.disabled=true;
-  submitButton.textContent="جاري التحقق من حالة المسابقة...";
-  try{
-    const isOpen=await checkQuizOpen();
-    if(!isOpen){
-      alert("المسابقة مغلقة حاليًا.");
-      return;
-    }
-    student={name,year,studentCode,phone};
-    document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
-    renderQuestions();
-    showScreen("quiz");
-  }catch(error){
-    alert("تعذر التأكد من حالة المسابقة. تأكد من نشر Apps Script كـ Web App وإتاحة الوصول لأي شخص، ثم حاول مرة أخرى.");
-  }finally{
-    submitButton.disabled=false;
-    submitButton.textContent="دخول المسابقة ←";
-  }
+  student={name,year,studentCode,phone};
+  document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
+  renderQuestions();
+  showScreen("quiz");
 });
 
 function renderQuestions(){
@@ -304,11 +319,11 @@ async function sendSubmission(){
     await fetch(GATEWAY_URL,{
       method:"POST",
       mode:"no-cors",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      headers:{"Content-Type":"text/plain;charset=UTF-8"},
       body:JSON.stringify(submissionPayload)
     });
     submissionSent=true;
-    setSubmissionStatus("تم إرسال طلب المشاركة إلى Google Apps Script. راجع ورقة النتائج للتأكد من تسجيلها.","success");
+    setSubmissionStatus("تم إرسال المشاركة إلى النظام. يُرجى التأكد من ظهورها في Google Sheets.","success");
   }catch(error){
     setSubmissionStatus("تعذر إرسال المشاركة حاليًا. تأكد من اتصال الإنترنت وأن نافذة الاتصال تعمل، ثم اضغط إعادة المحاولة.","error");
     const retry=document.createElement("button");
