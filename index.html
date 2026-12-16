@@ -103,6 +103,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
         <div class="field"><label for="studentName">الاسم بالكامل *</label><input id="studentName" type="text" placeholder="اكتب اسمك بالكامل" autocomplete="name" required></div>
         <div class="field"><label for="studentYear">السنة الدراسية *</label><select id="studentYear" required><option value="">اختر السنة الدراسية</option><option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option></select></div>
         <div class="field"><label for="studentCode">كود الطالب *</label><input id="studentCode" type="text" placeholder="اكتب كود الطالب" autocomplete="off" required></div>
+        <div class="field"><label for="studentPhone">رقم موبايل</label><input id="studentPhone" type="tel" autocomplete="tel"></div>
         <button class="primary" type="submit">دخول المسابقة ←</button>
       </form>
     </div>
@@ -163,8 +164,9 @@ document.getElementById("studentForm").addEventListener("submit",function(e){
   const name=document.getElementById("studentName").value.trim();
   const year=document.getElementById("studentYear").value;
   const studentCode=document.getElementById("studentCode").value.trim();
+  const phone=document.getElementById("studentPhone").value.trim();
   if(!name||!year||!studentCode)return;
-  student={name,year,studentCode};
+  student={name,year,studentCode,phone};
   document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
   renderQuestions();
   showScreen("quiz");
@@ -297,6 +299,7 @@ function finishQuiz(){
     name:student.name,
     year:student.year,
     studentCode:student.studentCode,
+    phone:student.phone,
     answers:JSON.stringify(answerDetails),
     score:correct,
     date:new Date().toISOString()
