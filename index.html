@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جذور الإيمان | مسابقة خدمة إعدادي بالمطرانية</title>
+<title>جذور الإيمان | مسابقة خدمة الإعدادي بكنيسة العذراء بالمطرانية</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
 :root{--bg:#000;--surface:#111;--surface2:#1b1b1b;--white:#fff;--silver:#bdbdbd;--muted:#888;--border:#333;--green:#16a34a;--red:#dc2626}
@@ -53,8 +53,6 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 .option:hover:not(.locked){border-color:#999;background:#151515}
 .option input{accent-color:white;width:17px;height:17px;flex-shrink:0}
 .option.selected{border-color:#ddd;background:#222;box-shadow:inset 0 0 0 1px #777}
-.option.correct-answer{border-color:#aaa;background:#292929}
-.option.wrong-answer{border-color:#777;background:#191919}
 .option.locked{cursor:default}
 #quiz.quiz-enter .quiz-top,#quiz.quiz-enter .progress,#quiz.quiz-enter .question-card,#quiz.quiz-enter .finish-wrap{animation:quizReveal .7s cubic-bezier(.2,.75,.25,1) both}
 #quiz.quiz-enter .quiz-top{animation-delay:.08s}#quiz.quiz-enter .progress{animation-delay:.18s}
@@ -65,8 +63,6 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 @keyframes quizReveal{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 .option{animation:optionReveal .45s ease both}
 @keyframes optionReveal{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
-.feedback{display:none;margin-top:15px;padding:12px 15px;background:#111;color:white;border:0;border-bottom:4px solid transparent;border-radius:0 0 8px 8px;font-size:14px}
-.feedback.show{display:block}.feedback.correct{border-bottom-color:var(--green)}.feedback.wrong{border-bottom-color:var(--red)}
 .finish-wrap{margin-top:24px}.finish-wrap .note{text-align:center;margin-bottom:12px}
 .result-head{text-align:center;padding:20px 10px 28px}
 .result-verse{color:var(--silver);font-size:14px;line-height:2;max-width:650px;margin:0 auto 10px}
@@ -91,13 +87,13 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 </head>
 <body>
 <header>
-  <div class="brand"><img class="brand-logo" src="logo.png" alt="لوجو جذور الإيمان"><div><div class="brand-name">جذور الإيمان</div><div class="brand-sub">مسابقة خدمة إعدادي بالمطرانية</div></div></div>
-  <div class="secretary">أمين الخدمة: أ/ يوسف مقار</div>
+  <div class="brand"><img class="brand-logo" src="logo.png" alt="لوجو جذور الإيمان"><div><div class="brand-name">جذور الإيمان</div><div class="brand-sub">مسابقة خدمة الإعدادي بكنيسة العذراء بالمطرانية</div></div></div>
+  <div class="secretary">جذور الإيمان</div>
 </header>
 <main>
   <section id="home" class="screen active">
     <div class="hero"><img class="hero-logo" src="logo.png" alt="شعار خدمة إعدادي"><h1>جذور الإيمان</h1><div class="line"></div><p class="scripture">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</p></div>
-    <div class="panel home-panel"><h2>مسابقة خدمة إعدادي</h2><p id="quizGateStatus" class="gate-status" role="status" aria-live="polite">جاري التحقق من حالة المسابقة...</p><button class="primary" id="startQuizButton" disabled onclick="startQuiz()">جاري التحقق...</button></div>
+    <div class="panel home-panel"><h2>مسابقة خدمة الإعدادي بكنيسة العذراء بالمطرانية</h2><p id="quizGateStatus" class="gate-status" role="status" aria-live="polite">جاري التحقق من حالة المسابقة...</p><button class="primary" id="startQuizButton" disabled onclick="startQuiz()">جاري التحقق...</button></div>
   </section>
   <section id="student" class="screen">
     <div class="hero"><div class="eyebrow">خطوة البداية</div><h1>بيانات الطالب</h1><p>اكتب بياناتك قبل ما تبدأ المسابقة.</p></div>
@@ -106,13 +102,14 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
         <div class="field"><label for="studentName">الاسم بالكامل *</label><input id="studentName" type="text" placeholder="اكتب اسمك بالكامل" autocomplete="name" required></div>
         <div class="field"><label for="studentYear">السنة الدراسية *</label><select id="studentYear" required><option value="">اختر السنة الدراسية</option><option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option></select></div>
         <div class="field"><label for="studentCode">كود الطالب *</label><input id="studentCode" type="text" placeholder="اكتب كود الطالب" autocomplete="off" required></div>
-        <div class="field"><label for="studentPhone">رقم موبايل</label><input id="studentPhone" type="tel" placeholder="اكتب رقم الموبايل" autocomplete="tel"></div>
+        <div class="field"><label for="studentPhone">رقم الموبايل</label><input id="studentPhone" type="tel" placeholder="اكتب رقم الموبايل" autocomplete="tel"></div>
+        <div class="field"><label for="studentService">أنت تابع لأي جهة؟ *</label><select id="studentService" required><option value="">اختر الجهة</option><option value="خدمة إعدادي">خدمة إعدادي</option><option value="غير ذلك">غير ذلك</option></select></div>
         <button class="primary" type="submit">دخول المسابقة ←</button>
       </form>
     </div>
   </section>
   <section id="quiz" class="screen">
-    <div class="hero" style="padding-top:10px"><div class="eyebrow">مسابقة خدمة إعدادي بالمطرانية</div><h1 style="font-size:32px">مسابقة يوحنا الحبيب</h1><p id="welcomeText"></p></div>
+    <div class="hero" style="padding-top:10px"><div class="eyebrow">مسابقة خدمة الإعدادي بكنيسة العذراء بالمطرانية</div><h1 style="font-size:32px">مسابقة يوحنا الحبيب</h1><p id="welcomeText"></p></div>
     <div class="quiz-top"><div class="quiz-label">تقدم المسابقة</div><div class="counter" id="answeredCount">0 من 15 تمت الإجابة</div></div>
     <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
     <div id="questionsContainer"></div>
@@ -120,8 +117,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
   </section>
   <section id="result" class="screen">
     <div class="result-head"><div class="result-symbol">✝</div><div class="result-verse">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</div><h1 style="font-size:32px">نتيجتك النهائية</h1><p id="resultGreeting" style="color:var(--muted)"></p><div class="line"></div><div class="score"><span id="scoreValue">0</span><small> / 15</small></div><div style="color:var(--silver)">درجتك في المسابقة</div></div>
-    <div class="stats"><div class="stat"><strong id="correctCount">0</strong><span>إجابات صحيحة</span></div><div class="stat"><strong id="wrongCount">0</strong><span>إجابات غير صحيحة</span></div></div>
-    <div class="panel"><h2>حالة تسجيل المشاركة</h2><p class="panel-desc">تقدر تراجع إجاباتك وتشوف الإجابة الصحيحة لكل سؤال.</p><div id="submissionStatus" class="submission-status" role="status" aria-live="polite">لم يبدأ الإرسال بعد.</div><div id="retryContainer" style="text-align:center"></div><div class="line"></div><h2 class="review-title">مراجعة الإجابات</h2><div id="reviewContainer"></div></div>
+    <div class="panel"><h2>حالة تسجيل المشاركة</h2><div id="submissionStatus" class="submission-status" role="status" aria-live="polite">لم يبدأ الإرسال بعد.</div><div id="retryContainer" style="text-align:center"></div></div>
     <p class="result-scripture">«كُنْ أَمِينًا إِلَى الْمَوْتِ فَسَأُعْطِيكَ إِكْلِيلَ الْحَيَاةِ» (رؤيا 2: 10)</p><div class="footer">جذور الإيمان · خدمة إعدادي</div>
   </section>
   <div class="footer" id="mainFooter">† جذور الإيمان †</div>
@@ -233,8 +229,9 @@ document.getElementById("studentForm").addEventListener("submit",function(e){
   const year=document.getElementById("studentYear").value;
   const studentCode=document.getElementById("studentCode").value.trim();
   const phone=document.getElementById("studentPhone").value.trim();
-  if(!name||!year||!studentCode)return;
-  student={name,year,studentCode,phone};
+  const service=document.getElementById("studentService").value;
+  if(!name||!year||!studentCode||!service)return;
+  student={name,year,studentCode,phone,service};
   document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
   renderQuestions();
   showScreen("quiz");
@@ -255,19 +252,11 @@ function renderQuestions(){
       if(answers[index]!==null){
         label.classList.add("locked");
         if(optionIndex===answers[index])label.classList.add("selected");
-        if(optionIndex===question.answer)label.classList.add("correct-answer");
-        if(answers[index]!==question.answer&&optionIndex===answers[index])label.classList.add("wrong-answer");
         radio.checked=optionIndex===answers[index];
       }
       radio.addEventListener("change",()=>chooseAnswer(index,optionIndex));options.appendChild(label);
     });
-    const feedback=document.createElement("div");feedback.className="feedback";feedback.id="feedback"+index;
-    if(answers[index]!==null){
-      feedback.classList.add("show");
-      if(answers[index]===question.answer){feedback.classList.add("correct");feedback.textContent="✓ إجابة صحيحة، أحسنت!";}
-      else{feedback.classList.add("wrong");feedback.textContent="✕ إجابة غير صحيحة. الإجابة الصحيحة: "+question.options[question.answer];}
-    }
-    card.append(number,title,options,feedback);container.appendChild(card);
+    card.append(number,title,options);container.appendChild(card);
   });
   updateProgress();
 }
@@ -275,7 +264,6 @@ function renderQuestions(){
 function chooseAnswer(questionIndex,optionIndex){
   if(answers[questionIndex]!==null)return;
   answers[questionIndex]=optionIndex;
-  const question=questions[questionIndex];
   const card=document.querySelectorAll("#questionsContainer .question-card")[questionIndex];
   if(!card){updateProgress();return;}
   card.querySelectorAll(".option").forEach((label,index)=>{
@@ -283,15 +271,7 @@ function chooseAnswer(questionIndex,optionIndex){
     if(radio){radio.disabled=true;radio.checked=index===optionIndex;}
     label.classList.add("locked");
     if(index===optionIndex)label.classList.add("selected");
-    if(index===question.answer)label.classList.add("correct-answer");
-    if(index===optionIndex&&optionIndex!==question.answer)label.classList.add("wrong-answer");
   });
-  const feedback=card.querySelector(".feedback");
-  if(feedback){
-    feedback.classList.add("show");
-    if(optionIndex===question.answer){feedback.classList.add("correct");feedback.textContent="✓ إجابة صحيحة، أحسنت!";}
-    else{feedback.classList.add("wrong");feedback.textContent="✕ إجابة غير صحيحة. الإجابة الصحيحة: "+question.options[question.answer];}
-  }
   updateProgress();
 }
 
@@ -338,22 +318,8 @@ async function sendSubmission(){
 function finishQuiz(){
   if(answers.some(a=>a===null)||submissionPayload)return;
   const correct=answers.filter((answer,index)=>answer===questions[index].answer).length;
-  const wrong=questions.length-correct;
   document.getElementById("scoreValue").textContent=correct;
-  document.getElementById("correctCount").textContent=correct;
-  document.getElementById("wrongCount").textContent=wrong;
   document.getElementById("resultGreeting").textContent="أحسنت يا "+student.name+" · "+student.year;
-  const review=document.getElementById("reviewContainer");
-  review.innerHTML="";
-  questions.forEach((question,index)=>{
-    const card=document.createElement("div");card.className="review-card";
-    const title=document.createElement("h3");title.textContent=(index+1)+". "+question.q;
-    const yourAnswer=document.createElement("p");yourAnswer.textContent="إجابتك: "+question.options[answers[index]];yourAnswer.className="answer";
-    const correctAnswer=document.createElement("p");correctAnswer.textContent="الإجابة الصحيحة: "+question.options[question.answer];
-    const status=document.createElement("p");const isCorrect=answers[index]===question.answer;
-    status.textContent=isCorrect?"✓ إجابة صحيحة":"✕ إجابة غير صحيحة";status.className=isCorrect?"status-correct":"status-wrong";
-    card.append(title,yourAnswer,correctAnswer,status);review.appendChild(card);
-  });
 
   const answerDetails=questions.map((question,index)=>({
     question:question.q,
@@ -367,6 +333,8 @@ function finishQuiz(){
     year:student.year,
     studentCode:student.studentCode,
     phone:student.phone,
+    service:student.service,
+    quizName:"يوحنا",
     answers:JSON.stringify(answerDetails),
     score:correct,
     date:new Date().toISOString()
