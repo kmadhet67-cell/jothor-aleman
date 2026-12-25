@@ -87,7 +87,43 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 .submission-status.success{border-color:#477a58;color:#c7f2d2}
 .submission-status.error{border-color:#8b4444;color:#ffd0d0}
 .retry-button{margin-top:12px;background:transparent;color:white;border:1px solid #777;border-radius:10px;padding:9px 18px}
-@media(max-width:600px){header{padding:14px 4%}main{margin-top:20px}.panel{padding:20px}.question-card{padding:18px}.question-title{font-size:17px}.hero{padding-top:30px}}
+/* توحيد الهوية البصرية بالأبيض والأسود وإزالة أي لمسات صفراء */
+:root{--bg:#000;--surface:#080808;--surface2:#111;--white:#fff;--silver:#fff;--muted:#c7c7c7;--border:#444}
+body{background:#000;color:#fff}
+header{background:#000;border-bottom:1px solid #444}
+.brand-name{color:#fff;font-size:21px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 12px #fff2}
+.brand-sub{color:#fff}
+.secretary{color:#fff;border-color:#555;background:#080808}
+.eyebrow,.quiz-label,.question-number,.result-verse,.result-scripture{color:#fff!important}
+.panel,.question-card{background:#080808;border-color:#444}
+#student .panel{background:#050505;border-color:#555;box-shadow:0 18px 55px #000}
+.field label{color:#fff}
+.field input,.field select{background:#000;color:#fff;border-color:#555}
+.field input:focus,.field select:focus{border-color:#fff;box-shadow:0 0 0 3px #fff2}
+.option{background:#000;border-color:#555;color:#fff}
+.option:hover:not(.locked){border-color:#fff;background:#151515}
+.option.selected{border-color:#fff;background:#202020;box-shadow:inset 0 0 0 1px #fff}
+.option input{accent-color:#fff}
+.progress{background:#333}
+.progress-fill{background:#fff}
+.counter{background:#080808;border-color:#555;color:#fff}
+.primary{background:#fff;color:#000;border-color:#fff}
+.primary:hover{background:#e8e8e8;color:#000}
+.finish-wrap{background:#fff!important;color:#000!important;border-color:#fff!important}
+.finish-wrap .note,.finish-wrap .result-scripture{color:#111!important}
+.finish-wrap .primary{background:#000!important;color:#fff!important;border-color:#000!important}
+.result-symbol{background:#080808;color:#fff;border-color:#fff}
+.score,.score small{color:#fff}
+.submission-status{background:#050505;border-color:#555;color:#fff}
+.submission-status.success{border-color:#fff;color:#fff}
+.submission-status.error{border-color:#fff;color:#fff}
+.retry-button{color:#fff;border-color:#fff}
+.footer,#mainFooter{background:#000;color:#fff;border:0}
+.footer{padding:14px 8px;margin-top:35px}
+#mainFooter{font-weight:700;letter-spacing:.5px}
+/* منع ظهور ألوان صفراء في عناصر المتصفح */
+::selection{background:#fff;color:#000}
+@media(max-width:600px){header{padding:14px 4%}main{margin-top:20px}.panel{padding:20px}.question-card{padding:18px}.question-title{font-size:17px}.hero{padding-top:30px}.brand-name{font-size:19px}}
 </style>
 </head>
 <body>
