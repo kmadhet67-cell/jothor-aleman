@@ -6,124 +6,446 @@
 <title>جذور الإيمان | مسابقة خدمة الإعدادي بكنيسة العذراء بالمطرانية</title>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
-:root{--bg:#000;--surface:#111;--surface2:#1b1b1b;--white:#fff;--silver:#bdbdbd;--muted:#888;--border:#333;--green:#16a34a;--red:#dc2626}
+
+:root{
+  --bg:#000;
+  --surface:#080808;
+  --surface2:#121212;
+  --white:#fff;
+  --silver:#e5e5e5;
+  --muted:#b5b5b5;
+  --border:rgba(255,255,255,0.45);
+  --border-strong:#fff;
+  --green:#16a34a;
+  --red:#dc2626;
+}
+
 *{box-sizing:border-box;font-family:inherit}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#252525 0%,transparent 48%),#000;color:var(--white);font-family:"Cairo",Tahoma,Arial,sans-serif;line-height:1.8}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-header{padding:18px 6%;border-bottom:1px solid var(--border);background:#000;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ضمان امتداد الخلفية السوداء بالكامل تحت الفوتر وفي كل الشاشات */
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  background:#000!important;
+  color:var(--white);
+  font-family:"Cairo",Tahoma,Arial,sans-serif;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background-color:#000!important;
+  background-image:radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 45%, transparent 70%)!important;
+  background-repeat:no-repeat!important;
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+/* Header */
+header{
+  padding:18px 6%;
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,0.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:20;
+  animation:headerDrop .6s ease both;
+}
+@keyframes headerDrop{
+  from{opacity:0;transform:translateY(-14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
 .brand{display:flex;align-items:center;gap:13px}
-.brand-logo{width:42px;height:42px;object-fit:contain;display:block}
-.cross{width:42px;height:42px;border:1px solid #777;border-radius:12px;display:grid;place-items:center;color:white;font-size:27px;background:linear-gradient(145deg,#292929,#080808)}
-.brand-name{font-size:18px;font-weight:bold}.brand-sub{color:var(--muted);font-size:12px}
-.secretary{color:var(--silver);font-size:13px;border:1px solid var(--border);border-radius:30px;padding:7px 15px;background:#111}
-main{width:min(900px,92%);margin:45px auto 70px}
-.screen{display:none;animation:appear .4s ease}.screen.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.brand-logo{
+  width:42px;height:42px;object-fit:contain;display:block;
+  transition:transform .35s ease;
+}
+.brand:hover .brand-logo{transform:scale(1.06) rotate(-2deg)}
+
+.cross{
+  width:42px;height:42px;
+  border:1px solid var(--border-strong);
+  border-radius:12px;
+  display:grid;place-items:center;
+  color:#fff;font-size:27px;
+  background:linear-gradient(145deg,#181818,#050505);
+}
+.brand-name{
+  color:#fff;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:.2px;
+  text-shadow:0 2px 14px rgba(255,255,255,0.18);
+}
+.brand-sub{color:var(--silver);font-size:12px}
+
+.secretary{
+  color:#fff;
+  font-size:13px;
+  border:1px solid var(--border-strong);
+  border-radius:30px;
+  padding:7px 16px;
+  background:#080808;
+  transition:all .25s ease;
+}
+.secretary:hover{
+  background:#141414;
+  box-shadow:0 0 18px rgba(255,255,255,0.14);
+}
+
+/* Main Layout */
+main{
+  width:min(900px,92%);
+  margin:45px auto 0;
+  padding-bottom:36px;
+  flex:1 0 auto;
+  background:transparent;
+}
+
+.screen{display:none;animation:appear .5s cubic-bezier(.2,.75,.25,1) both}
+.screen.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Hero Section */
 .hero{text-align:center;padding:42px 20px 34px}
-.hero-cross{width:82px;height:82px;border:1px solid #666;border-radius:25px;display:grid;place-items:center;font-size:48px;margin:0 auto 24px;color:white;background:linear-gradient(145deg,#292929,#080808);box-shadow:0 12px 35px #0008}
-.hero-logo{width:118px;height:118px;object-fit:contain;display:block;margin:0 auto 20px}
-.eyebrow{color:var(--silver);letter-spacing:3px;font-size:12px;margin-bottom:10px}
-h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
-.hero p{color:var(--muted);max-width:540px;margin:14px auto 0}
-.scripture{color:var(--silver)!important;max-width:650px!important;font-size:16px;line-height:2}
-.line{width:75px;height:2px;background:linear-gradient(90deg,transparent,#aaa,transparent);margin:25px auto}
-.panel{background:linear-gradient(145deg,#171717,#090909);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 18px 55px #0005}
-.panel h2{margin:0 0 8px;font-size:23px}.home-panel h2{text-align:center}
+.hero-cross{
+  width:82px;height:82px;
+  border:1px solid var(--border-strong);
+  border-radius:25px;
+  display:grid;place-items:center;
+  font-size:48px;margin:0 auto 24px;color:#fff;
+  background:linear-gradient(145deg,#181818,#050505);
+  box-shadow:0 12px 35px rgba(0,0,0,0.9), 0 0 24px rgba(255,255,255,0.08);
+}
+.hero-logo{
+  width:118px;height:118px;object-fit:contain;display:block;margin:0 auto 20px;
+  filter:drop-shadow(0 8px 22px rgba(255,255,255,0.1));
+  animation:logoFloat 4.5s ease-in-out infinite;
+}
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+.eyebrow{
+  color:#fff!important;
+  letter-spacing:2.5px;
+  font-size:12px;
+  margin-bottom:10px;
+  opacity:.9;
+}
+h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
+.hero p{color:var(--silver);max-width:540px;margin:14px auto 0}
+.scripture{color:#fff!important;max-width:650px!important;font-size:16px;line-height:2}
+.line{
+  width:85px;height:2px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  margin:25px auto;
+  animation:lineGlow 3s ease-in-out infinite;
+}
+@keyframes lineGlow{
+  0%,100%{opacity:.55;width:72px}
+  50%{opacity:1;width:105px}
+}
+
+/* Panels */
+.panel{
+  background:linear-gradient(160deg,#111 0%,#050505 100%);
+  border:1px solid var(--border-strong);
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 18px 55px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.panel:hover{
+  box-shadow:0 22px 60px rgba(0,0,0,0.95), 0 0 24px rgba(255,255,255,0.06);
+}
+#student .panel{
+  background:linear-gradient(160deg,#0c0c0c 0%,#030303 100%);
+  border-color:var(--border-strong);
+}
+.panel h2{margin:0 0 8px;font-size:23px;color:#fff}
+.home-panel h2{text-align:center}
 .panel-desc{color:var(--muted);margin:0 0 23px;font-size:14px}
-.primary{width:100%;border:1px solid white;color:#000;background:white;padding:14px 22px;border-radius:13px;font-weight:bold;font-size:16px;transition:.2s}
-.primary:hover{background:#d5d5d5;transform:translateY(-2px)}
-.primary:disabled{cursor:not-allowed;opacity:.4!important;transform:none}
-.field{margin-bottom:18px}.field label{display:block;margin-bottom:8px;font-size:14px;color:var(--silver)}
- .field input,.field select{width:100%;background:#080808;border:1px solid var(--border);border-radius:12px;padding:14px;color:white;outline:none}
-.field input:focus,.field select:focus{border-color:#aaa;box-shadow:0 0 0 3px #aaa2}
+
+/* Buttons */
+.primary{
+  width:100%;
+  border:1px solid #fff;
+  color:#000;
+  background:#fff;
+  padding:14px 22px;
+  border-radius:13px;
+  font-weight:700;
+  font-size:16px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.primary:hover:not(:disabled){
+  background:#ececec;
+  color:#000;
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(255,255,255,0.18);
+}
+.primary:active:not(:disabled){transform:translateY(0)}
+.primary:disabled{cursor:not-allowed;opacity:.45!important;transform:none}
+
+/* Fields */
+.field{margin-bottom:18px}
+.field label{display:block;margin-bottom:8px;font-size:14px;color:#fff}
+.field input,.field select{
+  width:100%;
+  background:#000;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  color:#fff;
+  outline:none;
+  transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.field input:hover,.field select:hover{border-color:#fff}
+.field input:focus,.field select:focus{
+  border-color:#fff;
+  background:#070707;
+  box-shadow:0 0 0 3px rgba(255,255,255,0.18);
+}
 #studentPhone{direction:rtl;text-align:right}
+
 .gate-status{color:var(--silver);text-align:center;font-size:14px;margin:0 0 14px}
 .gate-status.error{color:#ffd0d0}
 .note{color:var(--muted);font-size:12px;margin-top:5px}
+
+/* Quiz */
 .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
-.quiz-label{color:var(--silver);font-size:14px}
-.counter{color:white;background:#111;border:1px solid var(--border);padding:5px 13px;border-radius:30px;font-size:13px}
-.progress{height:7px;background:#292929;border-radius:20px;overflow:hidden;margin-bottom:25px}
-.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#777,#fff);transition:width .3s}
-.question-card{background:linear-gradient(145deg,#171717,#090909);border:1px solid var(--border);border-radius:19px;padding:24px;margin-bottom:18px;box-shadow:0 10px 30px #0003}
-.question-number{color:var(--silver);font-size:12px;margin-bottom:7px}
-.question-title{font-size:19px;font-weight:bold;margin-bottom:18px}
+.quiz-label{color:#fff!important;font-size:14px}
+.counter{
+  color:#fff;
+  background:#080808;
+  border:1px solid var(--border-strong);
+  padding:5px 14px;
+  border-radius:30px;
+  font-size:13px;
+}
+.progress{
+  height:8px;
+  background:#1f1f1f;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#d9d9d9,#fff,#d9d9d9);
+  background-size:200% 100%;
+  animation:progressShimmer 2.5s linear infinite;
+  transition:width .4s cubic-bezier(.2,.75,.25,1);
+}
+@keyframes progressShimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+
+.question-card{
+  background:linear-gradient(160deg,#0f0f0f 0%,#050505 100%);
+  border:1px solid var(--border-strong);
+  border-radius:19px;
+  padding:24px;
+  margin-bottom:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.65);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.question-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 36px rgba(0,0,0,0.85), 0 0 18px rgba(255,255,255,0.06);
+}
+.question-number{color:#fff!important;opacity:.85;font-size:12px;margin-bottom:7px}
+.question-title{font-size:19px;font-weight:700;margin-bottom:18px;color:#fff}
+
 .options{display:grid;gap:10px}
-.option{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:#080808;cursor:pointer;transition:.2s}
-.option:hover:not(.locked){border-color:#999;background:#151515}
-.option input{accent-color:white;width:17px;height:17px;flex-shrink:0}
-.option.selected{border-color:#ddd;background:#222;box-shadow:inset 0 0 0 1px #777}
+.option{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#000;
+  color:#fff;
+  cursor:pointer;
+  transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  animation:optionReveal .45s ease both;
+}
+.option:hover:not(.locked){
+  border-color:#fff;
+  background:#141414;
+  transform:translateX(-4px);
+}
+.option input{accent-color:#fff;width:17px;height:17px;flex-shrink:0}
+.option.selected{
+  border-color:#fff;
+  background:#1e1e1e;
+  box-shadow:inset 0 0 0 1px #fff, 0 0 14px rgba(255,255,255,0.12);
+}
 .option.locked{cursor:default}
-#quiz.quiz-enter .quiz-top,#quiz.quiz-enter .progress,#quiz.quiz-enter .question-card,#quiz.quiz-enter .finish-wrap{animation:quizReveal .7s cubic-bezier(.2,.75,.25,1) both}
-#quiz.quiz-enter .quiz-top{animation-delay:.08s}#quiz.quiz-enter .progress{animation-delay:.18s}
-#quiz.quiz-enter .question-card:nth-child(1){animation-delay:.25s}#quiz.quiz-enter .question-card:nth-child(2){animation-delay:.34s}
-#quiz.quiz-enter .question-card:nth-child(3){animation-delay:.43s}#quiz.quiz-enter .question-card:nth-child(4){animation-delay:.52s}
-#quiz.quiz-enter .question-card:nth-child(5){animation-delay:.61s}#quiz.quiz-enter .question-card:nth-child(n+6){animation-delay:.68s}
-#quiz.quiz-enter .finish-wrap{animation-delay:.78s}
-@keyframes quizReveal{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.option{animation:optionReveal .45s ease both}
-@keyframes optionReveal{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
-.finish-wrap{margin-top:24px;background:#fff;color:#111;border:1px solid #ddd;border-radius:19px;padding:22px;box-shadow:0 10px 30px #0003}
-.finish-wrap .note{text-align:center;margin-bottom:12px;color:#333}
-.finish-wrap .primary{background:#111;color:#fff;border-color:#111}
-.finish-wrap .primary:hover{background:#333;color:#fff}
-.finish-wrap .primary:disabled{background:#555;color:#fff;opacity:.45}
-.finish-wrap .result-scripture{color:#333}
+
+#quiz.quiz-enter .quiz-top,#quiz.quiz-enter .progress,#quiz.quiz-enter .question-card,#quiz.quiz-enter .finish-wrap{
+  animation:quizReveal .65s cubic-bezier(.2,.75,.25,1) both;
+}
+#quiz.quiz-enter .quiz-top{animation-delay:.06s}
+#quiz.quiz-enter .progress{animation-delay:.14s}
+#quiz.quiz-enter .question-card:nth-child(1){animation-delay:.2s}
+#quiz.quiz-enter .question-card:nth-child(2){animation-delay:.28s}
+#quiz.quiz-enter .question-card:nth-child(3){animation-delay:.36s}
+#quiz.quiz-enter .question-card:nth-child(4){animation-delay:.44s}
+#quiz.quiz-enter .question-card:nth-child(5){animation-delay:.52s}
+#quiz.quiz-enter .question-card:nth-child(n+6){animation-delay:.6s}
+#quiz.quiz-enter .finish-wrap{animation-delay:.7s}
+
+@keyframes quizReveal{
+  from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(2px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes optionReveal{
+  from{opacity:0;transform:translateX(12px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* Finish Wrap */
+.finish-wrap{
+  margin-top:24px;
+  background:#fff!important;
+  color:#000!important;
+  border:1px solid #fff!important;
+  border-radius:19px;
+  padding:22px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.65);
+}
+.finish-wrap .note{text-align:center;margin-bottom:12px;color:#111!important}
+.finish-wrap .primary{
+  background:#000!important;
+  color:#fff!important;
+  border-color:#000!important;
+}
+.finish-wrap .primary:hover:not(:disabled){
+  background:#222!important;
+  color:#fff!important;
+  box-shadow:0 8px 20px rgba(0,0,0,0.28);
+}
+.finish-wrap .primary:disabled{background:#444!important;color:#fff!important;opacity:.45}
+.finish-wrap .result-scripture{color:#111!important}
+
+/* Result */
 .result-head{text-align:center;padding:20px 10px 28px}
-.result-verse{color:var(--silver);font-size:14px;line-height:2;max-width:650px;margin:0 auto 10px}
-.result-symbol{width:75px;height:75px;display:grid;place-items:center;margin:0 auto 18px;border:1px solid #888;border-radius:50%;font-size:35px;background:#222}
-.score{font-size:55px;font-weight:bold;line-height:1.3}.score small{font-size:19px;color:var(--muted)}
+.result-verse,.result-scripture{color:#fff!important}
+.result-verse{font-size:14px;line-height:2;max-width:650px;margin:0 auto 10px}
+.result-symbol{
+  width:76px;height:76px;display:grid;place-items:center;
+  margin:0 auto 18px;
+  border:1px solid #fff;
+  border-radius:50%;
+  font-size:35px;
+  background:#080808;
+  color:#fff;
+  box-shadow:0 0 28px rgba(255,255,255,0.14);
+  animation:symbolPulse 3.2s ease-in-out infinite;
+}
+@keyframes symbolPulse{
+  0%,100%{box-shadow:0 0 18px rgba(255,255,255,0.1)}
+  50%{box-shadow:0 0 32px rgba(255,255,255,0.24)}
+}
+
+.score{font-size:55px;font-weight:800;line-height:1.3;color:#fff}
+.score small{font-size:19px;color:var(--silver)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
-.stat{text-align:center;border:1px solid var(--border);background:#111;padding:17px;border-radius:14px}
-.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:13px}
+.stat{
+  text-align:center;
+  border:1px solid var(--border-strong);
+  background:#080808;
+  padding:17px;border-radius:14px;
+}
+.stat strong{display:block;font-size:25px}
+.stat span{color:var(--muted);font-size:13px}
+
 .review-title{margin:30px 0 15px;font-size:21px}
-.review-card{background:#111;border:1px solid var(--border);border-radius:14px;padding:17px;margin-bottom:12px}
-.review-card h3{font-size:15px;margin:0 0 10px}.review-card p{margin:5px 0;font-size:13px;color:var(--silver)}
-.review-card .answer{color:white}.review-card .status-correct{border-bottom:3px solid var(--green);padding-bottom:5px}
+.review-card{
+  background:#080808;
+  border:1px solid var(--border-strong);
+  border-radius:14px;padding:17px;margin-bottom:12px;
+}
+.review-card h3{font-size:15px;margin:0 0 10px}
+.review-card p{margin:5px 0;font-size:13px;color:var(--silver)}
+.review-card .answer{color:#fff}
+.review-card .status-correct{border-bottom:3px solid var(--green);padding-bottom:5px}
 .review-card .status-wrong{border-bottom:3px solid var(--red);padding-bottom:5px}
-.result-scripture{text-align:center;color:var(--silver);font-size:15px;line-height:2;margin:25px 10px 0}
-.footer{text-align:center;color:#777;font-size:12px;margin-top:45px}
-.submission-status{margin:18px 0 0;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:#080808;text-align:center;color:var(--silver);font-size:14px}
-.submission-status.success{border-color:#477a58;color:#c7f2d2}
-.submission-status.error{border-color:#8b4444;color:#ffd0d0}
-.retry-button{margin-top:12px;background:transparent;color:white;border:1px solid #777;border-radius:10px;padding:9px 18px}
-/* توحيد الهوية البصرية بالأبيض والأسود وإزالة أي لمسات صفراء */
-:root{--bg:#000;--surface:#080808;--surface2:#111;--white:#fff;--silver:#fff;--muted:#c7c7c7;--border:#444}
-body{background:#000;color:#fff}
-header{background:#000;border-bottom:1px solid #444}
-.brand-name{color:#fff;font-size:21px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 12px #fff2}
-.brand-sub{color:#fff}
-.secretary{color:#fff;border-color:#555;background:#080808}
-.eyebrow,.quiz-label,.question-number,.result-verse,.result-scripture{color:#fff!important}
-.panel,.question-card{background:#080808;border-color:#444}
-#student .panel{background:#050505;border-color:#555;box-shadow:0 18px 55px #000}
-.field label{color:#fff}
-.field input,.field select{background:#000;color:#fff;border-color:#555}
-.field input:focus,.field select:focus{border-color:#fff;box-shadow:0 0 0 3px #fff2}
-.option{background:#000;border-color:#555;color:#fff}
-.option:hover:not(.locked){border-color:#fff;background:#151515}
-.option.selected{border-color:#fff;background:#202020;box-shadow:inset 0 0 0 1px #fff}
-.option input{accent-color:#fff}
-.progress{background:#333}
-.progress-fill{background:#fff}
-.counter{background:#080808;border-color:#555;color:#fff}
-.primary{background:#fff;color:#000;border-color:#fff}
-.primary:hover{background:#e8e8e8;color:#000}
-.finish-wrap{background:#fff!important;color:#000!important;border-color:#fff!important}
-.finish-wrap .note,.finish-wrap .result-scripture{color:#111!important}
-.finish-wrap .primary{background:#000!important;color:#fff!important;border-color:#000!important}
-.result-symbol{background:#080808;color:#fff;border-color:#fff}
-.score,.score small{color:#fff}
-.submission-status{background:#050505;border-color:#555;color:#fff}
+.result-scripture{text-align:center;font-size:15px;line-height:2;margin:25px 10px 0}
+
+/* Submission Status */
+.submission-status{
+  margin:18px 0 0;padding:13px 15px;
+  border:1px solid var(--border-strong);
+  border-radius:12px;
+  background:#050505;
+  text-align:center;
+  color:#fff;
+  font-size:14px;
+}
 .submission-status.success{border-color:#fff;color:#fff}
 .submission-status.error{border-color:#fff;color:#fff}
-.retry-button{color:#fff;border-color:#fff}
-.footer,#mainFooter{background:#000;color:#fff;border:0}
-.footer{padding:14px 8px;margin-top:35px}
-#mainFooter{font-weight:700;letter-spacing:.5px}
-/* منع ظهور ألوان صفراء في عناصر المتصفح */
+.retry-button{
+  margin-top:12px;
+  background:transparent;
+  color:#fff;
+  border:1px solid #fff;
+  border-radius:10px;
+  padding:9px 18px;
+  transition:all .2s ease;
+}
+.retry-button:hover{background:#fff;color:#000}
+
+/* Footer: خلفية سوداء صافية تماماً لتكمل مع الصفحة */
+.footer,#mainFooter{
+  background:#000!important;
+  color:#fff!important;
+  border:0!important;
+  text-align:center;
+  font-size:13px;
+  padding:20px 8px 34px;
+  margin-top:32px;
+}
+#mainFooter{
+  font-weight:700;
+  letter-spacing:.6px;
+}
+
+/* منع أي ألوان صفراء من المتصفح */
 ::selection{background:#fff;color:#000}
-@media(max-width:600px){header{padding:14px 4%}main{margin-top:20px}.panel{padding:20px}.question-card{padding:18px}.question-title{font-size:17px}.hero{padding-top:30px}.brand-name{font-size:19px}}
+
+@media(max-width:600px){
+  header{padding:14px 4%}
+  main{margin-top:20px}
+  .panel{padding:20px}
+  .question-card{padding:18px}
+  .question-title{font-size:17px}
+  .hero{padding-top:30px}
+  .brand-name{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -154,7 +476,7 @@ header{background:#000;border-bottom:1px solid #444}
     <div class="quiz-top"><div class="quiz-label">تقدم المسابقة</div><div class="counter" id="answeredCount">0 من 15 تمت الإجابة</div></div>
     <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
     <div id="questionsContainer"></div>
-    <div class="finish-wrap"><div class="note" id="finishNote">أجب عن جميع الأسئلة لتسليم المسابقة.</div><button class="primary" id="finishButton" disabled onclick="finishQuiz()">إنهاء المسابقة وتسليم الإجابات</button><p class="result-scripture">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ» (أمثال 2: 6)</p></div>
+    <div class="finish-wrap"><div class="note" id="finishNote">أجب عن جميع الأسئلة لتسليم المسابقة.</div><button class="primary" id="finishButton" disabled onclick="finishQuiz()">إنهاء المسابقة وتسليم الإجابات</button><p class="result-scripture">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ» (أمثال 2: 6)</p></div>
   </section>
   <section id="result" class="screen">
     <div class="result-head"><div class="result-symbol">✝</div><div class="result-verse">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</div><h1 style="font-size:32px">نتيجتك النهائية</h1><p id="resultGreeting" style="color:var(--muted)"></p><div class="line"></div><div class="score"><span id="scoreValue">0</span><small> / 15</small></div><div style="color:var(--silver)">درجتك في المسابقة</div></div>
