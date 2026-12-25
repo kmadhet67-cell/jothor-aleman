@@ -675,6 +675,18 @@ function checkQuizStatus(onOpen){
   window.handleQuizStatus=function(result){
     if(quizStatusScript){quizStatusScript.remove();quizStatusScript=null;}
     if(quizStatusTimer)clearTimeout(quizStatusTimer);
+
+    if(result&&result.version){
+      const versionKey="quiz_app_version_"+GATEWAY_URL;
+      const savedVersion=localStorage.getItem(versionKey);
+      if(savedVersion&&savedVersion!==String(result.version)){
+        localStorage.setItem(versionKey,String(result.version));
+        window.location.reload();
+        return;
+      }
+      localStorage.setItem(versionKey,String(result.version));
+    }
+
     quizStatusVerified=true;
     quizIsOpen=!!(result&&result.success&&result.open);
     if(quizIsOpen){
