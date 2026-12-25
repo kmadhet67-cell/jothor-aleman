@@ -63,7 +63,12 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4}
 @keyframes quizReveal{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 .option{animation:optionReveal .45s ease both}
 @keyframes optionReveal{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
-.finish-wrap{margin-top:24px}.finish-wrap .note{text-align:center;margin-bottom:12px}
+.finish-wrap{margin-top:24px;background:#fff;color:#111;border:1px solid #ddd;border-radius:19px;padding:22px;box-shadow:0 10px 30px #0003}
+.finish-wrap .note{text-align:center;margin-bottom:12px;color:#333}
+.finish-wrap .primary{background:#111;color:#fff;border-color:#111}
+.finish-wrap .primary:hover{background:#333;color:#fff}
+.finish-wrap .primary:disabled{background:#555;color:#fff;opacity:.45}
+.finish-wrap .result-scripture{color:#333}
 .result-head{text-align:center;padding:20px 10px 28px}
 .result-verse{color:var(--silver);font-size:14px;line-height:2;max-width:650px;margin:0 auto 10px}
 .result-symbol{width:75px;height:75px;display:grid;place-items:center;margin:0 auto 18px;border:1px solid #888;border-radius:50%;font-size:35px;background:#222}
