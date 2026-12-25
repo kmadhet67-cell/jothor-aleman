@@ -8,26 +8,29 @@
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
 
 :root{
-  --bg:#000;
-  --surface:#080808;
-  --surface2:#121212;
-  --white:#fff;
-  --silver:#e5e5e5;
-  --muted:#b5b5b5;
-  --border:rgba(255,255,255,0.45);
-  --border-strong:#fff;
-  --green:#16a34a;
+  --bg:#000000;
+  --surface:#0a0a0a;
+  --surface2:#141414;
+  --white:#f5f5f5;
+  --silver:#d4d4d4;
+  --muted:#8f8f8f;
+  --soft-white:#e2e8f0;
+  --soft-white-glow:rgba(255,255,255,0.14);
+  --border:rgba(255,255,255,0.22);
+  --border-strong:rgba(255,255,255,0.58);
+  --green:#22c55e;
+  --green-soft:rgba(34,197,94,0.14);
+  --green-text:#86efac;
   --red:#dc2626;
 }
 
 *{box-sizing:border-box;font-family:inherit}
 
-/* ضمان امتداد الخلفية السوداء بالكامل تحت الفوتر وفي كل الشاشات */
 html,body{
   margin:0;
   padding:0;
   min-height:100%;
-  background:#000!important;
+  background:#000000!important;
   color:var(--white);
   font-family:"Cairo",Tahoma,Arial,sans-serif;
   line-height:1.8;
@@ -38,10 +41,28 @@ body{
   min-height:100vh;
   display:flex;
   flex-direction:column;
-  background-color:#000!important;
-  background-image:radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 45%, transparent 70%)!important;
+  position:relative;
+  background-color:#000000!important;
+  background-image:radial-gradient(ellipse 80% 42% at 50% -10%, rgba(255,255,255,0.06) 0%, transparent 70%)!important;
   background-repeat:no-repeat!important;
 }
+
+/* طبقة إضاءة متحركة ناعمة لفخامة الخلفية دون تغيير الألوان */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-20% 0;
+  background:radial-gradient(ellipse 55% 32% at 50% 8%, rgba(255,255,255,0.055), transparent 72%);
+  pointer-events:none;
+  z-index:0;
+  animation:bgDrift 9s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{
+  0%{transform:translate3d(-3%, -1%, 0) scale(1)}
+  100%{transform:translate3d(3%, 2%, 0) scale(1.06)}
+}
+
+header,main,.footer,#mainFooter{position:relative;z-index:1}
 
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
@@ -50,7 +71,7 @@ button{cursor:pointer}
 header{
   padding:18px 6%;
   border-bottom:1px solid var(--border);
-  background:rgba(0,0,0,0.88);
+  background:rgba(0,0,0,0.92);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
   display:flex;
@@ -61,19 +82,23 @@ header{
   position:sticky;
   top:0;
   z-index:20;
-  animation:headerDrop .6s ease both;
+  animation:headerDrop .6s cubic-bezier(.2,.75,.25,1) both;
 }
 @keyframes headerDrop{
-  from{opacity:0;transform:translateY(-14px)}
+  from{opacity:0;transform:translateY(-16px)}
   to{opacity:1;transform:translateY(0)}
 }
 
 .brand{display:flex;align-items:center;gap:13px}
 .brand-logo{
-  width:42px;height:42px;object-fit:contain;display:block;
-  transition:transform .35s ease;
+  width:44px;height:44px;object-fit:contain;display:block;
+  border-radius:10px;
+  transition:transform .35s cubic-bezier(.2,.75,.25,1), filter .35s ease;
 }
-.brand:hover .brand-logo{transform:scale(1.06) rotate(-2deg)}
+.brand:hover .brand-logo{
+  transform:scale(1.08) rotate(-2deg);
+  filter:drop-shadow(0 0 10px rgba(255,255,255,0.22));
+}
 
 .cross{
   width:42px;height:42px;
@@ -81,103 +106,132 @@ header{
   border-radius:12px;
   display:grid;place-items:center;
   color:#fff;font-size:27px;
-  background:linear-gradient(145deg,#181818,#050505);
+  background:#0a0a0a;
 }
 .brand-name{
-  color:#fff;
+  color:var(--soft-white);
   font-size:21px;
   font-weight:800;
   letter-spacing:.2px;
-  text-shadow:0 2px 14px rgba(255,255,255,0.18);
+  transition:letter-spacing .3s ease;
 }
+.brand:hover .brand-name{letter-spacing:.6px}
 .brand-sub{color:var(--silver);font-size:12px}
 
 .secretary{
-  color:#fff;
+  color:var(--silver);
   font-size:13px;
+  font-weight:600;
   border:1px solid var(--border-strong);
   border-radius:30px;
   padding:7px 16px;
-  background:#080808;
-  transition:all .25s ease;
+  background:#0a0a0a;
+  transition:all .28s cubic-bezier(.2,.75,.25,1);
 }
 .secretary:hover{
-  background:#141414;
-  box-shadow:0 0 18px rgba(255,255,255,0.14);
+  background:#161616;
+  color:#fff;
+  border-color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 6px 18px rgba(255,255,255,0.1);
 }
 
 /* Main Layout */
 main{
   width:min(900px,92%);
-  margin:45px auto 0;
+  margin:42px auto 0;
   padding-bottom:36px;
   flex:1 0 auto;
   background:transparent;
 }
 
-.screen{display:none;animation:appear .5s cubic-bezier(.2,.75,.25,1) both}
+.screen{display:none;animation:appear .55s cubic-bezier(.2,.75,.25,1) both}
 .screen.active{display:block}
 @keyframes appear{
-  from{opacity:0;transform:translateY(16px)}
-  to{opacity:1;transform:translateY(0)}
+  from{opacity:0;transform:translateY(18px) scale(.99)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
 /* Hero Section */
-.hero{text-align:center;padding:42px 20px 34px}
+.hero{text-align:center;padding:38px 20px 32px}
 .hero-cross{
   width:82px;height:82px;
   border:1px solid var(--border-strong);
   border-radius:25px;
   display:grid;place-items:center;
   font-size:48px;margin:0 auto 24px;color:#fff;
-  background:linear-gradient(145deg,#181818,#050505);
-  box-shadow:0 12px 35px rgba(0,0,0,0.9), 0 0 24px rgba(255,255,255,0.08);
+  background:#0a0a0a;
+  box-shadow:0 12px 35px rgba(0,0,0,0.85);
 }
 .hero-logo{
-  width:118px;height:118px;object-fit:contain;display:block;margin:0 auto 20px;
-  filter:drop-shadow(0 8px 22px rgba(255,255,255,0.1));
-  animation:logoFloat 4.5s ease-in-out infinite;
+  width:120px;height:120px;object-fit:contain;display:block;margin:0 auto 20px;
+  border-radius:16px;
+  transition:transform .35s cubic-bezier(.2,.75,.25,1), filter .35s ease;
+  animation:logoFloat 4.5s ease-in-out infinite, logoSweep 6s ease-in-out infinite;
+}
+.hero-logo:hover{
+  transform:scale(1.06) translateY(-4px);
+  filter:drop-shadow(0 12px 24px rgba(255,255,255,0.2));
 }
 @keyframes logoFloat{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-6px)}
 }
+@keyframes logoSweep{
+  0%,100%{filter:drop-shadow(0 6px 14px rgba(255,255,255,0.08))}
+  50%{filter:drop-shadow(0 10px 26px rgba(255,255,255,0.2))}
+}
 
 .eyebrow{
-  color:#fff!important;
-  letter-spacing:2.5px;
+  color:var(--silver)!important;
+  letter-spacing:2px;
   font-size:12px;
+  font-weight:700;
   margin-bottom:10px;
-  opacity:.9;
 }
-h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
+h1{
+  font-size:clamp(30px,6vw,48px);
+  margin:0;line-height:1.4;color:#fff;
+  animation:titleReveal .65s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes titleReveal{
+  from{opacity:0;transform:translateY(12px);letter-spacing:1.5px}
+  to{opacity:1;transform:translateY(0);letter-spacing:0}
+}
 .hero p{color:var(--silver);max-width:540px;margin:14px auto 0}
-.scripture{color:#fff!important;max-width:650px!important;font-size:16px;line-height:2}
+.scripture{color:var(--white)!important;max-width:650px!important;font-size:16px;line-height:2}
 .line{
-  width:85px;height:2px;
-  background:linear-gradient(90deg,transparent,#fff,transparent);
+  width:84px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--silver),#ffffff,transparent);
   margin:25px auto;
-  animation:lineGlow 3s ease-in-out infinite;
+  animation:lineGlow 3.2s ease-in-out infinite;
 }
 @keyframes lineGlow{
-  0%,100%{opacity:.55;width:72px}
-  50%{opacity:1;width:105px}
+  0%,100%{opacity:.5;width:68px}
+  50%{opacity:1;width:112px}
 }
 
 /* Panels */
 .panel{
-  background:linear-gradient(160deg,#111 0%,#050505 100%);
+  background:#080808;
   border:1px solid var(--border-strong);
   border-radius:22px;
   padding:28px;
-  box-shadow:0 18px 55px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.04) inset;
-  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+  box-shadow:0 18px 50px rgba(0,0,0,0.8);
+  animation:panelEnter .55s cubic-bezier(.2,.75,.25,1) both;
+  transition:transform .3s cubic-bezier(.2,.75,.25,1), border-color .25s ease, box-shadow .3s ease;
+}
+@keyframes panelEnter{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
 }
 .panel:hover{
-  box-shadow:0 22px 60px rgba(0,0,0,0.95), 0 0 24px rgba(255,255,255,0.06);
+  border-color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 24px 62px rgba(0,0,0,0.92), 0 0 22px rgba(255,255,255,0.06);
 }
 #student .panel{
-  background:linear-gradient(160deg,#0c0c0c 0%,#030303 100%);
+  background:#060606;
   border-color:var(--border-strong);
 }
 .panel h2{margin:0 0 8px;font-size:23px;color:#fff}
@@ -189,27 +243,40 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
   width:100%;
   border:1px solid #fff;
   color:#000;
-  background:#fff;
+  background:#e5e5e5;
   padding:14px 22px;
   border-radius:13px;
-  font-weight:700;
+  font-weight:800;
   font-size:16px;
   position:relative;
   overflow:hidden;
-  transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+  transition:transform .25s cubic-bezier(.2,.75,.25,1), background .2s ease, box-shadow .25s ease;
 }
+.primary::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-75%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent);
+  transform:skewX(-22deg);
+  transition:left .6s ease;
+  pointer-events:none;
+}
+.primary:hover:not(:disabled)::after{left:130%}
 .primary:hover:not(:disabled){
-  background:#ececec;
+  background:#fff;
   color:#000;
   transform:translateY(-2px);
-  box-shadow:0 8px 24px rgba(255,255,255,0.18);
+  box-shadow:0 10px 24px rgba(255,255,255,0.16);
 }
-.primary:active:not(:disabled){transform:translateY(0)}
+.primary:active:not(:disabled){transform:translateY(0) scale(.99)}
 .primary:disabled{cursor:not-allowed;opacity:.45!important;transform:none}
 
 /* Fields */
-.field{margin-bottom:18px}
-.field label{display:block;margin-bottom:8px;font-size:14px;color:#fff}
+.field{margin-bottom:18px;transition:opacity .25s ease, transform .25s ease}
+.field label{display:block;margin-bottom:8px;font-size:14px;color:var(--white);font-weight:600}
 .field input,.field select{
   width:100%;
   background:#000;
@@ -218,35 +285,64 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
   padding:14px;
   color:#fff;
   outline:none;
-  transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  transition:border-color .22s ease, box-shadow .22s ease, background .22s ease, transform .2s ease;
 }
-.field input:hover,.field select:hover{border-color:#fff}
+.field input:hover:not(:disabled),.field select:hover:not(:disabled){
+  border-color:rgba(255,255,255,0.55);
+}
 .field input:focus,.field select:focus{
   border-color:#fff;
-  background:#070707;
-  box-shadow:0 0 0 3px rgba(255,255,255,0.18);
+  background:#0a0a0a;
+  transform:translateY(-1px);
+  box-shadow:0 0 0 3px var(--soft-white-glow);
 }
+
+/* حالة قفل خانة السنة الدراسية عند اختيار "غير ذلك" */
+.field.field-locked{opacity:.58}
+.field.field-locked label{color:var(--muted)}
+.field input:disabled,.field select:disabled{
+  background:#0d0d0d;
+  color:var(--muted);
+  border-color:rgba(255,255,255,0.12);
+  cursor:not-allowed;
+}
+.field-lock-hint{
+  display:none;
+  margin-top:6px;
+  font-size:12px;
+  color:var(--silver);
+  animation:fadeHint .25s ease both;
+}
+.field.field-locked .field-lock-hint{display:block}
+@keyframes fadeHint{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
 #studentPhone{direction:rtl;text-align:right}
 
 .gate-status{color:var(--silver);text-align:center;font-size:14px;margin:0 0 14px}
-.gate-status.error{color:#ffd0d0}
+.gate-status.error{color:#fca5a5}
 .note{color:var(--muted);font-size:12px;margin-top:5px}
 
 /* Quiz */
 .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
-.quiz-label{color:#fff!important;font-size:14px}
+.quiz-label{color:var(--silver)!important;font-weight:700;font-size:14px}
 .counter{
   color:#fff;
-  background:#080808;
+  background:#0a0a0a;
   border:1px solid var(--border-strong);
-  padding:5px 14px;
+  padding:5px 15px;
   border-radius:30px;
   font-size:13px;
+  transition:border-color .2s ease, transform .25s ease;
 }
+.counter:hover{border-color:#fff;transform:scale(1.04)}
+
 .progress{
   height:8px;
-  background:#1f1f1f;
-  border:1px solid rgba(255,255,255,0.2);
+  background:#1a1a1a;
+  border:1px solid rgba(255,255,255,0.18);
   border-radius:20px;
   overflow:hidden;
   margin-bottom:25px;
@@ -254,30 +350,31 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
 .progress-fill{
   height:100%;
   width:0%;
-  background:linear-gradient(90deg,#d9d9d9,#fff,#d9d9d9);
+  background:linear-gradient(90deg,#a3a3a3,#ffffff,#d4d4d4);
   background-size:200% 100%;
-  animation:progressShimmer 2.5s linear infinite;
-  transition:width .4s cubic-bezier(.2,.75,.25,1);
+  animation:barFlow 2.6s linear infinite;
+  transition:width .45s cubic-bezier(.2,.75,.25,1);
 }
-@keyframes progressShimmer{
+@keyframes barFlow{
   0%{background-position:200% 0}
   100%{background-position:-200% 0}
 }
 
 .question-card{
-  background:linear-gradient(160deg,#0f0f0f 0%,#050505 100%);
+  background:#080808;
   border:1px solid var(--border-strong);
   border-radius:19px;
   padding:24px;
   margin-bottom:18px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.65);
-  transition:transform .25s ease, box-shadow .25s ease;
+  box-shadow:0 10px 28px rgba(0,0,0,0.75);
+  transition:transform .28s cubic-bezier(.2,.75,.25,1), border-color .22s ease, box-shadow .28s ease;
 }
 .question-card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 14px 36px rgba(0,0,0,0.85), 0 0 18px rgba(255,255,255,0.06);
+  transform:translateY(-3px);
+  border-color:#fff;
+  box-shadow:0 16px 36px rgba(0,0,0,0.9), 0 0 18px rgba(255,255,255,0.06);
 }
-.question-number{color:#fff!important;opacity:.85;font-size:12px;margin-bottom:7px}
+.question-number{color:var(--silver)!important;font-weight:700;font-size:12px;margin-bottom:7px}
 .question-title{font-size:19px;font-weight:700;margin-bottom:18px;color:#fff}
 
 .options{display:grid;gap:10px}
@@ -289,95 +386,118 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
   background:#000;
   color:#fff;
   cursor:pointer;
-  transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
-  animation:optionReveal .45s ease both;
+  transition:transform .22s cubic-bezier(.2,.75,.25,1), border-color .2s ease, background .2s ease, box-shadow .22s ease;
+  animation:optionReveal .45s cubic-bezier(.2,.75,.25,1) both;
 }
 .option:hover:not(.locked){
   border-color:#fff;
   background:#141414;
-  transform:translateX(-4px);
+  transform:translateX(-5px);
+  box-shadow:0 4px 14px rgba(255,255,255,0.06);
 }
 .option input{accent-color:#fff;width:17px;height:17px;flex-shrink:0}
 .option.selected{
   border-color:#fff;
-  background:#1e1e1e;
-  box-shadow:inset 0 0 0 1px #fff, 0 0 14px rgba(255,255,255,0.12);
+  background:#1d1d1d;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.65), 0 0 14px rgba(255,255,255,0.1);
 }
 .option.locked{cursor:default}
 
 #quiz.quiz-enter .quiz-top,#quiz.quiz-enter .progress,#quiz.quiz-enter .question-card,#quiz.quiz-enter .finish-wrap{
   animation:quizReveal .65s cubic-bezier(.2,.75,.25,1) both;
 }
-#quiz.quiz-enter .quiz-top{animation-delay:.06s}
-#quiz.quiz-enter .progress{animation-delay:.14s}
-#quiz.quiz-enter .question-card:nth-child(1){animation-delay:.2s}
-#quiz.quiz-enter .question-card:nth-child(2){animation-delay:.28s}
-#quiz.quiz-enter .question-card:nth-child(3){animation-delay:.36s}
-#quiz.quiz-enter .question-card:nth-child(4){animation-delay:.44s}
-#quiz.quiz-enter .question-card:nth-child(5){animation-delay:.52s}
-#quiz.quiz-enter .question-card:nth-child(n+6){animation-delay:.6s}
-#quiz.quiz-enter .finish-wrap{animation-delay:.7s}
+#quiz.quiz-enter .quiz-top{animation-delay:.05s}
+#quiz.quiz-enter .progress{animation-delay:.12s}
+#quiz.quiz-enter .question-card:nth-child(1){animation-delay:.18s}
+#quiz.quiz-enter .question-card:nth-child(2){animation-delay:.24s}
+#quiz.quiz-enter .question-card:nth-child(3){animation-delay:.3s}
+#quiz.quiz-enter .question-card:nth-child(4){animation-delay:.36s}
+#quiz.quiz-enter .question-card:nth-child(5){animation-delay:.42s}
+#quiz.quiz-enter .question-card:nth-child(n+6){animation-delay:.48s}
+#quiz.quiz-enter .finish-wrap{animation-delay:.58s}
 
 @keyframes quizReveal{
-  from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(2px)}
-  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+  from{opacity:0;transform:translateY(22px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 @keyframes optionReveal{
   from{opacity:0;transform:translateX(12px)}
   to{opacity:1;transform:translateX(0)}
 }
 
-/* Finish Wrap */
+/* Finish Wrap: متناسق مع الثيم الأسود بدل الأبيض الفاقع */
 .finish-wrap{
   margin-top:24px;
-  background:#fff!important;
+  background:#0a0a0a!important;
+  color:#f5f5f5!important;
+  border:1px solid var(--border-strong)!important;
+  border-radius:19px;
+  padding:24px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.85);
+}
+.finish-wrap .note{
+  text-align:center;
+  margin-bottom:14px;
+  color:var(--silver)!important;
+  font-weight:500;
+}
+.finish-wrap .primary{
+  background:#d4d4d4!important;
   color:#000!important;
   border:1px solid #fff!important;
-  border-radius:19px;
-  padding:22px;
-  box-shadow:0 12px 32px rgba(0,0,0,0.65);
-}
-.finish-wrap .note{text-align:center;margin-bottom:12px;color:#111!important}
-.finish-wrap .primary{
-  background:#000!important;
-  color:#fff!important;
-  border-color:#000!important;
 }
 .finish-wrap .primary:hover:not(:disabled){
-  background:#222!important;
-  color:#fff!important;
-  box-shadow:0 8px 20px rgba(0,0,0,0.28);
+  background:#fff!important;
+  color:#000!important;
+  box-shadow:0 8px 22px rgba(255,255,255,0.16);
 }
-.finish-wrap .primary:disabled{background:#444!important;color:#fff!important;opacity:.45}
-.finish-wrap .result-scripture{color:#111!important}
+.finish-wrap .primary:disabled{
+  background:#262626!important;
+  color:#8f8f8f!important;
+  border-color:rgba(255,255,255,0.18)!important;
+  opacity:1!important;
+}
+.finish-wrap .result-scripture{
+  color:var(--silver)!important;
+  font-size:14px;
+  margin-top:18px;
+}
 
 /* Result */
 .result-head{text-align:center;padding:20px 10px 28px}
-.result-verse,.result-scripture{color:#fff!important}
+.result-verse,.result-scripture{color:#f5f5f5!important}
 .result-verse{font-size:14px;line-height:2;max-width:650px;margin:0 auto 10px}
 .result-symbol{
   width:76px;height:76px;display:grid;place-items:center;
   margin:0 auto 18px;
-  border:1px solid #fff;
+  border:1px solid var(--border-strong);
   border-radius:50%;
   font-size:35px;
-  background:#080808;
+  background:#0a0a0a;
   color:#fff;
-  box-shadow:0 0 28px rgba(255,255,255,0.14);
+  box-shadow:0 0 24px rgba(255,255,255,0.12);
   animation:symbolPulse 3.2s ease-in-out infinite;
 }
 @keyframes symbolPulse{
-  0%,100%{box-shadow:0 0 18px rgba(255,255,255,0.1)}
-  50%{box-shadow:0 0 32px rgba(255,255,255,0.24)}
+  0%,100%{transform:scale(1);box-shadow:0 0 16px rgba(255,255,255,0.1)}
+  50%{transform:scale(1.05);box-shadow:0 0 30px rgba(255,255,255,0.24)}
 }
 
-.score{font-size:55px;font-weight:800;line-height:1.3;color:#fff}
+.score{
+  font-size:55px;font-weight:800;line-height:1.3;color:#fff;
+  animation:scorePop .7s cubic-bezier(.2,.85,.25,1) both;
+}
+@keyframes scorePop{
+  0%{opacity:0;transform:scale(.75)}
+  70%{transform:scale(1.06)}
+  100%{opacity:1;transform:scale(1)}
+}
 .score small{font-size:19px;color:var(--silver)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
 .stat{
   text-align:center;
   border:1px solid var(--border-strong);
-  background:#080808;
+  background:#0a0a0a;
   padding:17px;border-radius:14px;
 }
 .stat strong{display:block;font-size:25px}
@@ -385,7 +505,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
 
 .review-title{margin:30px 0 15px;font-size:21px}
 .review-card{
-  background:#080808;
+  background:#0a0a0a;
   border:1px solid var(--border-strong);
   border-radius:14px;padding:17px;margin-bottom:12px;
 }
@@ -396,18 +516,28 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
 .review-card .status-wrong{border-bottom:3px solid var(--red);padding-bottom:5px}
 .result-scripture{text-align:center;font-size:15px;line-height:2;margin:25px 10px 0}
 
-/* Submission Status */
+/* Submission Status: رسالة إرسال المشاركة باللون الأخضر */
 .submission-status{
   margin:18px 0 0;padding:13px 15px;
-  border:1px solid var(--border-strong);
+  border:1px solid var(--green);
   border-radius:12px;
-  background:#050505;
+  background:var(--green-soft);
   text-align:center;
-  color:#fff;
+  color:var(--green-text);
+  font-weight:600;
   font-size:14px;
+  animation:statusFade .4s ease both;
 }
-.submission-status.success{border-color:#fff;color:#fff}
-.submission-status.error{border-color:#fff;color:#fff}
+@keyframes statusFade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.submission-status.success{
+  border-color:var(--green);
+  background:var(--green-soft);
+  color:var(--green-text);
+}
+.submission-status.error{border-color:#f87171;background:rgba(220,38,38,0.12);color:#fee2e2}
 .retry-button{
   margin-top:12px;
   background:transparent;
@@ -419,23 +549,31 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
 }
 .retry-button:hover{background:#fff;color:#000}
 
-/* Footer: خلفية سوداء صافية تماماً لتكمل مع الصفحة */
+/* Footer: خلفية سوداء صافية متصلة */
 .footer,#mainFooter{
-  background:#000!important;
-  color:#fff!important;
+  background:#000000!important;
+  color:var(--silver)!important;
   border:0!important;
   text-align:center;
   font-size:13px;
-  padding:20px 8px 34px;
-  margin-top:32px;
+  padding:20px 8px 36px;
+  margin-top:28px;
 }
 #mainFooter{
+  color:var(--soft-white)!important;
   font-weight:700;
   letter-spacing:.6px;
 }
 
-/* منع أي ألوان صفراء من المتصفح */
-::selection{background:#fff;color:#000}
+::selection{background:rgba(255,255,255,0.22);color:#fff}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
 
 @media(max-width:600px){
   header{padding:14px 4%}
@@ -443,7 +581,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
   .panel{padding:20px}
   .question-card{padding:18px}
   .question-title{font-size:17px}
-  .hero{padding-top:30px}
+  .hero{padding-top:28px}
   .brand-name{font-size:19px}
 }
 </style>
@@ -455,7 +593,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
 </header>
 <main>
   <section id="home" class="screen active">
-    <div class="hero"><img class="hero-logo" src="logo.png" alt="شعار خدمة إعدادي"><h1>جذور الإيمان</h1><div class="line"></div><p class="scripture">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</p></div>
+    <div class="hero"><img class="hero-logo" src="hero-logo.jpg" alt="شعار خدمة إعدادي"><h1>جذور الإيمان</h1><div class="line"></div><p class="scripture">«كَلِمَتُكَ مِصْبَاحٌ لِرِجْلِي وَنُورٌ لِسَبِيلِي» (مزمور 119: 105)</p></div>
     <div class="panel home-panel"><h2>مسابقة خدمة الإعدادي بكنيسة العذراء بالمطرانية</h2><p id="quizGateStatus" class="gate-status" role="status" aria-live="polite">جاري التحقق من حالة المسابقة...</p><button class="primary" id="startQuizButton" disabled onclick="startQuiz()">جاري التحقق...</button></div>
   </section>
   <section id="student" class="screen">
@@ -463,10 +601,10 @@ h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.4;color:#fff}
     <div class="panel"><h2>أهلاً بك، من فضلك أكمل البيانات التالية.</h2>
       <form id="studentForm">
         <div class="field"><label for="studentName">الاسم بالكامل *</label><input id="studentName" type="text" placeholder="اكتب اسمك بالكامل" autocomplete="name" required></div>
-        <div class="field"><label for="studentYear">السنة الدراسية *</label><select id="studentYear" required><option value="">اختر السنة الدراسية</option><option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option></select></div>
         <div class="field"><label for="studentCode">كود الطالب *</label><input id="studentCode" type="text" placeholder="اكتب كود الطالب" autocomplete="off" required></div>
         <div class="field"><label for="studentPhone">رقم الموبايل</label><input id="studentPhone" type="tel" placeholder="اكتب رقم الموبايل" autocomplete="tel"></div>
         <div class="field"><label for="studentService">أنت تابع لأي جهة؟ *</label><select id="studentService" required><option value="">اختر الجهة</option><option value="خدمة إعدادي">خدمة إعدادي</option><option value="غير ذلك">غير ذلك</option></select></div>
+        <div class="field" id="yearFieldWrap"><label for="studentYear">السنة الدراسية *</label><select id="studentYear" required><option value="">اختر السنة الدراسية</option><option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option></select><div class="field-lock-hint">مقفول لأن الاختيار «غير ذلك» (مخصص لخدمة إعدادي فقط).</div></div>
         <button class="primary" type="submit">دخول المسابقة ←</button>
       </form>
     </div>
@@ -492,6 +630,30 @@ let quizIsOpen = false;
 let quizStatusVerified = false;
 let quizStatusScript = null;
 let quizStatusTimer = null;
+
+// التحكم في تفعيل/قفل السنة الدراسية بناءً على الجهة المختارة
+(function initServiceYearLock(){
+  const serviceSelect=document.getElementById("studentService");
+  const yearSelect=document.getElementById("studentYear");
+  const yearWrap=document.getElementById("yearFieldWrap");
+
+  function syncYearFieldState(){
+    const isOther=serviceSelect.value==="غير ذلك";
+    if(isOther){
+      yearSelect.value="";
+      yearSelect.disabled=true;
+      yearSelect.required=false;
+      yearWrap.classList.add("field-locked");
+    }else{
+      yearSelect.disabled=false;
+      yearSelect.required=true;
+      yearWrap.classList.remove("field-locked");
+    }
+  }
+
+  serviceSelect.addEventListener("change",syncYearFieldState);
+  syncYearFieldState();
+})();
 
 // التحقق من حالة المسابقة مباشرة من ورقة Control عبر Apps Script (JSONP)
 function checkQuizStatus(onOpen){
@@ -554,21 +716,21 @@ function startQuiz(){
 window.addEventListener("load",function(){checkQuizStatus();});
 
 const questions = [
-  {q:"اتبع يوحنا الحبيب المسيح وهو عنده كام سنة؟",options:["25","20","29","33"],answer:0},
-  {q:"التلميذ يوحنا كرز بالمسيح فين؟",options:["أنطاكية","مصر","آسيا","أورشليم"],answer:3},
-  {q:"يوحنا كان أخ لـ...",options:["بطرس","يعقوب","أندراوس","متى"],answer:1},
+  {q:"اتبع يوحنا الحبيب المسيح وهو عنده:",options:["25","20","29","33"],answer:0},
+  {q:"التلميذ يوحنا كرز بالمسيح في:",options:["انطاكية","مصر","آسيا","أورشليم"],answer:3},
+  {q:"يوحنا كان أخ لـ........",options:["بطرس","يعقوب","اندراوس","متى"],answer:1},
   {q:"متى قال يسوع ليوحنا أن يرعى أمه؟",options:["على الصليب","العشاء الأخير","بستان جثيماني","بعد القيامة"],answer:0},
-  {q:"شهد يوحنا بالمسيح أمام اليهود فين؟",options:["قصر قيصر","خيمة الاجتماع","مجمع اليهود","محكمة السنهدريم"],answer:3},
-  {q:"زبدي والد يوحنا كان يعمل بـ...",options:["الطب","الصيد","التجارة","الفلاحة"],answer:1},
-  {q:"عاش يوحنا كام سنة؟",options:["90","100","80","70"],answer:0},
+  {q:"شهد يوحنا بالمسيح أمام اليهود في:",options:["قصر قيصر","خيمة الاجتماع","مجمع اليهود","محكمة السنهدرين"],answer:3},
+  {q:"زبدي والد يوحنا كان يعمل بـ....",options:["الطب","الصيد","التجارة","الفلاحة"],answer:1},
+  {q:"عاش يوحنا......سنة",options:["90","100","80","70"],answer:0},
   {q:"كم كان عدد التلاميذ المقربين للمسيح؟",options:["3","4","1","2"],answer:0},
-  {q:"شهد القديس آلامه على يد الإمبراطور...",options:["قسطنطين","دومتيان","تيطس","دقلديانوس"],answer:1},
-  {q:"نُفي القديس يوحنا إلى...",options:["أفسس","كريت","روما","بطمس"],answer:3},
-  {q:"كم سنة قضاها القديس أثناء نفيه؟",options:["سنة ونصف","سنتين","سنة","سنتين ونصف"],answer:0},
-  {q:"كتب القديس سفر الرؤيا وهو في...",options:["بطمس","أورشليم","روما","أنطاكية"],answer:0},
-  {q:"كتب القديس يوحنا الحبيب كام رسالة؟",options:["3","4","1","2"],answer:0},
-  {q:"معجزة ........ ذُكرت في إنجيل يوحنا فقط؟",options:["شفاء المولود أعمى","إشباع الجموع","تحويل الماء إلى خمر","التجلي"],answer:0},
-  {q:"ما العبارة التي كان القديس يوحنا الحبيب يكررها دائمًا في تعليمه؟",options:["صلّوا بلا انقطاع","حبوا بعضكم بعضًا","اغفروا بعضكم لبعض","كونوا أمناء إلى الموت"],answer:1}
+  {q:"شهد القديس آلامه على يد الإمبراطور....",options:["قسطنطين","دومتيان","تيطس","دقلديانوس"],answer:1},
+  {q:"نفي القديس يوحنا إلى:",options:["أفسس","كريت","روما","بطمس"],answer:3},
+  {q:"بدأ يوحنا خدمته مع",options:["بطرس","يعقوب اخوه","توما","متى"],answer:0},
+  {q:"عيد القديس يوحنا.......",options:["4طوبة","٢٩ كيهك","١٠ بابه","٤ هاتور"],answer:0},
+  {q:"كتب القديس سفر الرؤيا وهو في:",options:["بطمس","أورشليم","روما","أنطاكية"],answer:0},
+  {q:"كتب القديس يوحنا الحبيب.....رسالة",options:["3","4","1","2"],answer:0},
+  {q:"مات القديس يوحنا........",options:["بقطع الرأس","بالجلد","مصلوب","متنيح"],answer:3}
 ];
 
 let student = {};
@@ -589,11 +751,13 @@ function showScreen(id){
 document.getElementById("studentForm").addEventListener("submit",function(e){
   e.preventDefault();
   const name=document.getElementById("studentName").value.trim();
-  const year=document.getElementById("studentYear").value;
+  const service=document.getElementById("studentService").value;
+  const yearSelect=document.getElementById("studentYear");
+  const year=service==="غير ذلك"?"":yearSelect.value;
   const studentCode=document.getElementById("studentCode").value.trim();
   const phone=document.getElementById("studentPhone").value.trim();
-  const service=document.getElementById("studentService").value;
-  if(!name||!year||!studentCode||!service)return;
+  if(!name||!service||!studentCode)return;
+  if(service==="خدمة إعدادي"&&!year)return;
   student={name,year,studentCode,phone,service};
   document.getElementById("welcomeText").textContent="بالتوفيق يا "+name;
   renderQuestions();
@@ -682,7 +846,7 @@ function finishQuiz(){
   if(answers.some(a=>a===null)||submissionPayload)return;
   const correct=answers.filter((answer,index)=>answer===questions[index].answer).length;
   document.getElementById("scoreValue").textContent=correct;
-  document.getElementById("resultGreeting").textContent="أحسنت يا "+student.name+" · "+student.year;
+  document.getElementById("resultGreeting").textContent="أحسنت يا "+student.name+(student.year?" · "+student.year:"");
 
   const answerDetails=questions.map((question,index)=>({
     question:question.q,
