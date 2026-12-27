@@ -735,8 +735,8 @@ h1{
 .certificate-grade strong{font-size:clamp(20px,3vw,29px);font-weight:900;text-shadow:0 1px 2px #000;}
 .certificate-logos{display:flex;align-items:center;justify-content:center;gap:34px;margin:28px auto 20px;}
 .certificate-logo-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:150px;color:#fff;font-weight:800;font-size:16px;}
-.certificate-logo-item img{width:88px;height:78px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);}
-.certificate-logo-item .certificate-roots-logo{filter:grayscale(1) brightness(0) invert(1);}
+.certificate-logo-item img{width:88px;height:78px;object-fit:contain;}
+.certificate-logo-item .certificate-roots-logo{filter:none;}
 .certificate-logo-separator{height:85px;width:1px;background:linear-gradient(transparent,#bfc5cc,transparent);}
 .certificate-footer{margin:14px auto 8px;padding-top:13px;border-top:1px solid #737a82;color:#fff;font-size:clamp(14px,1.8vw,18px);font-weight:800;}
 .certificate-verse{font-size:13px;line-height:1.8;color:#d2d6db;margin-top:8px;}
@@ -821,7 +821,7 @@ h1{
 }
 .certificate-logo-item img,
 .certificate-logo-item .certificate-roots-logo{
-  filter:grayscale(1) brightness(0) invert(1) !important;
+  filter:none !important;
 }
 @media(max-width:600px){
   .certificate{
@@ -1139,7 +1139,7 @@ function finishQuiz(){
   const correct=answers.filter((answer,index)=>answer===questions[index].answer).length;
   document.getElementById("scoreValue").textContent=correct;
   document.getElementById("certificateStudentName").textContent=student.name;
-  document.getElementById("certificateGrade").textContent=correct>=10?"ممتاز":"مشاركة مميزة";
+  document.getElementById("certificateGrade").textContent=correct>=12?"ممتاز":correct>=10?"جيد جداً":correct>=7?"جيد":correct>=1?"مقبول":"مشاركة مميزة";
   const resultGreeting=document.getElementById("resultGreeting");
   if(resultGreeting) resultGreeting.textContent="أحسنت يا "+student.name+(student.year?" · "+student.year:"");
 
@@ -1233,7 +1233,7 @@ async function saveCertificateImage(){
   ctx.fillStyle = "#ffffff";
   ctx.fillText(`الدرجة: ${score}   |   التقدير: ${grade}`, cx, y);
 
-  // رسم اللوجوهين باللون الأبيض داخل الشهادة
+  // رسم اللوجوهين بألوانهما الأصلية داخل الشهادة
   const imgs = Array.from(certEl.querySelectorAll(".certificate-logos img"));
   y += 30 * scale;
   const logoSize = 68 * scale;
@@ -1244,10 +1244,7 @@ async function saveCertificateImage(){
   for(const img of imgs){
     try{
       if(img.complete && img.naturalWidth > 0){
-        ctx.save();
-        ctx.filter = "grayscale(1) brightness(0) invert(1)";
         ctx.drawImage(img, lx, y, logoSize, logoSize);
-        ctx.restore();
       }
     }catch(e){}
     lx -= (logoSize + gap);
